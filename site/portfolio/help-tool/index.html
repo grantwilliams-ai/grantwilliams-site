@@ -467,14 +467,12 @@ function render(moveFocus) {
   if (moveFocus) { window.scrollTo(0, 0); const h1 = $("top-h"); if (h1) h1.focus({ preventScroll: true }); }
 }
 
-// Show a page. The address bar is updated when the browser allows it, so the
-// Back button works, but the guide does not depend on it.
+// Keep the current step addressable without adding a browser history entry.
 function go(target, keepPlace) {
   if (target === current) return;
   current = target;
   try {
-    if (keepPlace) history.replaceState(null, "", "#" + target);
-    else history.pushState(null, "", "#" + target);
+    history.replaceState(null, "", "#" + target);
   } catch (e) { /* some hosts do not allow it; the page still changes */ }
   render(!keepPlace);
   if (keepPlace) { const b = document.querySelector('.switch button[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }

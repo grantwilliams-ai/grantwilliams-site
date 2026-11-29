@@ -121,7 +121,7 @@ a.pf-sheet-img:hover { border-color: var(--gold); transform: translateY(-4px); }
 .pf-offer { font-size: clamp(1.1875rem, 1.05rem + 0.7vw, 1.5rem); line-height: 1.55; color: var(--ink); max-width: 44rem; }
 .pf-offer strong { color: var(--gold-bright); font-weight: 600; }
 .pf-mailline { margin-top: 1.6rem; color: var(--ink-dim); }
-.pf-mailline b { color: var(--ink); font-weight: 600; user-select: all; }
+.pf-mailline a { font-weight: 600; }
 .pf-bridge { margin-top: 2.6rem; color: var(--ink-faint); font-size: 1rem; max-width: 44rem; }
 
 /* ---------- smaller screens ---------- */
