@@ -12,3 +12,9 @@
   X-Robots-Tag: noindex
 /games/:game/v2/
   X-Robots-Tag: noindex
+
+# The Cloudflare copy of the site stays out of search; grantwilliams.ai is the one address (2026-11-28).
+https://grantwilliams-site.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.grantwilliams-site.pages.dev/*
+  X-Robots-Tag: noindex
