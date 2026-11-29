@@ -25,7 +25,7 @@ He believes we should be stewards of AI, not masters. He says plainly that he ca
 
 ## Games
 
-- [Get Out of My Woods](https://grantwilliams.ai/games/get-out-of-my-woods/): A free survival-horror tribute to the summer-camp slashers of the 1980s. Camp Stillwater, 1984: find your keys and a battery, start the car, and get out. Plays in your browser.
+- [Get Out of My Woods](https://grantwilliams.ai/games/get-out-of-my-woods/): A free survival-horror tribute to the summer-camp slashers of the 1980s. Camp Stillwater, 1984: find your keys and a battery, start the car, and get out. Plays in your browser. Adult horror. Graphic violence, blood, flashing lights, and jump scares.
 - [Great White](https://grantwilliams.ai/games/great-white/): Cross open water to Sanctuary Island with a great white on your trail. Hide in blue-lit refuges, time your burst, and stay out of its jaws.
 - [Cloud Buster](https://grantwilliams.ai/games/cloud-buster/): A quiet sky to spend time under. Point the brass machine at a cloud and hold. V2 adds taller clouds, a gentler pace, and a small sky notebook.
 - [The Little Anomaly](https://grantwilliams.ai/games/the-little-anomaly/): A small, strange creature drifts in its water garden. Tap the glass to say hello, offer one of six treats, and watch what unfolds. There is no score or goal.

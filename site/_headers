@@ -18,3 +18,26 @@ https://grantwilliams-site.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.grantwilliams-site.pages.dev/*
   X-Robots-Tag: noindex
+
+/games/cloud-buster/download/cloud-buster
+  Content-Disposition: attachment; filename="cloud-buster.html"
+/games/cloud-buster/download/cloud-buster-v2
+  Content-Disposition: attachment; filename="cloud-buster-v2.html"
+/games/get-out-of-my-woods/download/get-out-of-my-woods
+  Content-Disposition: attachment; filename="get-out-of-my-woods.html"
+/games/great-white-shark/download/great-white-shark
+  Content-Disposition: attachment; filename="great-white-shark.html"
+/games/great-white/download/great-white
+  Content-Disposition: attachment; filename="great-white.html"
+/games/little-jumper/download/little-jumper
+  Content-Disposition: attachment; filename="little-jumper.html"
+/games/little-jumper/download/little-jumper-v2
+  Content-Disposition: attachment; filename="little-jumper-v2.html"
+/games/run-run-robots/download/run-run-robots
+  Content-Disposition: attachment; filename="run-run-robots.html"
+/games/swing/download/swing
+  Content-Disposition: attachment; filename="swing.html"
+/games/the-little-anomaly/download/the-little-anomaly
+  Content-Disposition: attachment; filename="the-little-anomaly.html"
+/games/the-little-anomaly/download/the-little-anomaly-v2
+  Content-Disposition: attachment; filename="the-little-anomaly-v2.html"

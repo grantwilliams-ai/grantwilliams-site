@@ -2,7 +2,7 @@
   "name": "Little Jumper \u00b7 A small world",
   "short_name": "Jumper II",
   "description": "A tiny jumping spider friend in a miniature terrarium.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
