@@ -951,6 +951,10 @@ a.ideas-panel:hover .door-enter { color: var(--gold-bright); }
 @media (max-width: 479px) {
   .site-nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; }
 }
+/* the five-link menu on Work, Portfolio and Career sits 3 + 2 on a phone (2026-11-30) */
+@media (max-width: 479px) {
+  .site-nav.work-nav { grid-template-columns: repeat(3, auto); }
+}
 
 /* ---------- added 2026-11-22: skip link, hidden headings, printing ---------- */
 .skip-link {
@@ -975,3 +979,10 @@ a.ideas-panel:hover .door-enter { color: var(--gold-bright); }
 @media (min-width: 64.01rem) { .resident-door { grid-template-columns: 1fr 1fr; } }
 /* room under each essay, so its last line does not sit on the next divider */
 .idea-section { padding-bottom: 3.5rem; }
+
+/* ---------- 2026-11-30 audience round ---------- */
+/* a small label inside a group, above the Five Moves band */
+.group-label { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+.group-label.next { margin-top: clamp(3rem, 6vw, 4.5rem); margin-bottom: clamp(1.2rem, 2.5vw, 2rem); }
+/* a second paragraph in a card sits a little apart from the first */
+.door-desc + .door-desc { margin-top: 0.8rem; }
