@@ -325,6 +325,11 @@ button {
 .tone-jumper { --card-accent: #b8c98c; }
 .tone-deep { --card-accent: #7fc4e0; }
 
+/* The Little Theatre card: a link to its own site, shown whole on its yellow paper. */
+.tone-theatre { --card-accent: #f6d91f; }
+.tone-theatre .game-art { background: #f6d91f; }
+.tone-theatre .game-art img { object-fit: contain; }
+
 .game-art {
   position: relative;
   display: block;
