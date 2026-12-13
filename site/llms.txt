@@ -21,7 +21,7 @@ He believes we should be stewards of AI, not masters. He says plainly that he ca
 - [Ideas](https://grantwilliams.ai/ideas/): eight short pieces of his personal philosophy on how AI systems should be treated. These are his beliefs, not measured findings.
 - [Portfolio](https://grantwilliams.ai/portfolio/): his operations and process design work, with a case study, a working demo and free handouts.
 - [Career](https://grantwilliams.ai/career/): 17 years in financial operations, vendor governance and systems design.
-- [Games](https://grantwilliams.ai/games/): eight free browser games built with AI collaborators: Get Out of My Woods, Great White, Cloud Buster, The Little Anomaly, Little Jumper, Swing, Run Run Robots and Great White Shark.
+- [Games](https://grantwilliams.ai/games/): eight free browser games built with AI collaborators (Get Out of My Woods, Great White, Cloud Buster, The Little Anomaly, Little Jumper, Swing, Run Run Robots and Great White Shark) and a fan-made toy theatre, The Little Theatre of Oblique Pleasures.
 
 ## Games
 
