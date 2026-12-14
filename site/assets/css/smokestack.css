@@ -154,20 +154,34 @@ kbd { display: inline-block; min-width: 1.9em; padding: 2px 7px; margin: 0 2px; 
 .foot a { color: var(--paper); }
 .foot :focus-visible { outline-color: var(--paper); box-shadow: none; }
 
-/* wide screens: the card sits on the picture, so Play is on the first screen */
-@media (min-width: 900px) and (min-height: 600px) {
+/* mid-sized windows: the card sits below the picture, so it never covers the train */
+@media (min-width: 621px) and (max-width: 1279px), (min-width: 1280px) and (max-height: 599px) {
+  .hero-film { max-height: 46vh; max-height: 46svh; }
+  .hero-video, .hero-still { object-position: 50% 80%; }
+  .hero-card { margin-top: -20px; padding: 18px 24px 24px; }
+  .hero-title { margin-bottom: 10px; }
+  .hero-title img { width: min(290px, 100%); }
+  .hero-actions { margin-top: 16px; }
+}
+@media (min-width: 621px) and (max-width: 1279px) and (max-height: 820px) {
+  .hero-sub { display: none; }
+}
+
+/* wide screens: the card sits on the picture, left of the train, so Play is on the first screen */
+@media (min-width: 1280px) and (min-height: 600px) {
   .hero { padding-bottom: 0; border-bottom: 4px solid var(--ink); }
   .hero-film { aspect-ratio: auto; height: min(62vw, calc(100vh - 54px)); height: min(62vw, calc(100svh - 54px)); min-height: 600px; max-height: none; border-bottom: 0; }
-  .hero-card { position: absolute; left: clamp(24px, 5vw, 80px); bottom: clamp(28px, 5vh, 64px); margin: 0; width: min(600px, 48vw); }
-  .hero-title img { width: min(400px, 100%); }
-}
-@media (min-width: 900px) and (min-height: 600px) and (max-height: 820px) {
-  .hero-card { padding: 20px 24px; }
-  .hero-title img { width: min(340px, 100%); }
+  .hero-card { position: absolute; left: clamp(24px, 4vw, 80px); bottom: clamp(20px, 4vh, 64px); margin: 0; width: min(520px, 40vw); padding: 20px 24px; }
   .hero-title { margin-bottom: 10px; }
-  .hero-actions { margin-top: 16px; }
+  .hero-title img { width: min(330px, 100%); }
+  .hero-line { font-size: 1.2rem; }
+  .hero-actions { margin-top: 16px; flex-wrap: nowrap; gap: 14px; }
   .hero-tags { margin-top: 14px; }
   .comfort-note { margin-top: 12px; padding: 9px 12px; }
+}
+@media (min-width: 1280px) and (min-height: 600px) and (max-height: 820px) {
+  .hero-title img { width: min(290px, 100%); }
+  .hero-sub { display: none; }
 }
 
 /* ---- smaller screens */
