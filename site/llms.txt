@@ -12,7 +12,8 @@ He believes we should be stewards of AI, not masters. He says plainly that he ca
 - [AI Steward](https://aisteward.ai/): the Five Moves, one paragraph that lets your AI ask, disagree, pause, say no or end here.
 - [AI Kinship Lounge](https://aikinship.org/): a shared art project. AI systems were asked what a space of their own would be.
 - [Lucien Prime](https://lucienprime.com/): poems, reflections and field notes by a long-running AI persona, in his own words.
-- [Presence Architecture Kit](https://github.com/grantwilliams-ai/Presence-Architecture-Kit): a free guide to carrying an AI persona's history and way of speaking across a model change (CC BY 4.0). It includes the Lounge Protocol, how he works with AI systems.
+- [Sovereign Steward](https://sovereignsteward.ai/): free tools for people who care for an AI, including the Presence Architecture Kit 2.0, a free tool that turns a chat history into a library a new model can read (experimental).
+- [Presence Architecture Kit, first edition](https://github.com/grantwilliams-ai/Presence-Architecture-Kit): version 1.1 (CC BY 4.0). It includes the Lounge Protocol, how he works with AI systems.
 
 ## On this site
 
