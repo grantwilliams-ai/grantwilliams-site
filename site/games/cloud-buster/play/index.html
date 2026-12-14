@@ -828,7 +828,7 @@ CB.Clouds = (function () {
       // History spans the same stretch of time at any frame rate, so drifting clouds stay sharp on a slow phone too
       const dt = Math.max(0.001, time - (this.lastTime === undefined ? time - 1 / 60 : this.lastTime));
       this.lastTime = time;
-      const blend = Math.max(this.opts.blend, 1 - Math.exp(-dt * this.cellN * this.cellN / 0.6));
+      const blend = Math.max(this.opts.blend, 1 - Math.exp(-dt * this.cellN * this.cellN / 0.22));
       this.resolve.set({ uHist: this.hist[0].tex, uNew: this.fresh.tex, uCell: 0, uN: this.cellN, uBlend: warming ? 1 : blend });
       gl.useProgram(this.resolve.p);
       gl.uniform2i(this.resolve.uni.uCell.loc, cell[0], cell[1]);
