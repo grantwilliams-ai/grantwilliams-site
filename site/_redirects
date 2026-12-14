@@ -40,3 +40,7 @@
 # The Lounge lives at its own site (Grant's ruling 2026-08-16).
 /ai-kinship https://aikinship.org/ 301
 /ai-kinship/* https://aikinship.org/ 301
+
+# Cloudbuster V2 download links now give V3 (2026-12-13).
+/games/cloud-buster/download/cloud-buster-v2 /games/cloud-buster/download/cloudbuster-v3 301
+/games/cloud-buster/download/cloud-buster-v2.html /games/cloud-buster/download/cloudbuster-v3 301
