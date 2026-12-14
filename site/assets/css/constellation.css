@@ -800,6 +800,7 @@ a.game-status:hover { border-color: var(--gold); background: var(--gold); color:
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.2rem, 2.5vw, 2rem);
 }
+.shelf--four { grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 1.8vw, 1.6rem); }
 .shelf-card {
   display: flex;
   flex-direction: column;
@@ -855,6 +856,13 @@ a.game-status:hover { border-color: var(--gold); background: var(--gold); color:
   .shelf { grid-template-columns: 1fr; max-width: 34rem; margin-left: auto; margin-right: auto; }
   .resident-door { grid-template-columns: 1fr; max-width: 34rem; margin-left: auto; margin-right: auto; }
   .resident-door .door-preview { border-right: none; border-bottom: 1px solid var(--line-gold); aspect-ratio: 16 / 10; }
+}
+/* four game cards: four across on a wide screen, two by two in between, one column on a phone */
+@media (max-width: 80rem) {
+  .shelf--four { grid-template-columns: repeat(2, 1fr); max-width: 52rem; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 40rem) {
+  .shelf--four { grid-template-columns: 1fr; max-width: 34rem; }
 }
 @media (max-width: 46rem) {
   .hero-split { grid-template-columns: 1fr; min-height: 0; }
