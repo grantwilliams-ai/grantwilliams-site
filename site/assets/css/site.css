@@ -377,3 +377,11 @@ html[data-theme="dark"] .tools .link-row a + a { border-color: #35505a }
 .night { display: none }
 html[data-theme="dark"] .day { display: none }
 html[data-theme="dark"] .night { display: block }
+
+/* ---------- the main idea, on the home page ---------- */
+.thesis { border-top: 1px solid var(--hair) }
+.thesis .wrap { padding-block: 4rem; text-align: center }
+.thesis .label { color: var(--rust) }
+.thesis blockquote { max-width: 54rem; margin: 1.1rem auto 0; font: italic clamp(1.6rem, 2.7vw, 2.3rem)/1.4 var(--serif); color: var(--ink); text-wrap: balance }
+.thesis strong { font-weight: 400; color: var(--rust) }
+@media (max-width: 47rem) { .thesis .wrap { padding-block: 2.7rem } }

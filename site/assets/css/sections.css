@@ -132,3 +132,14 @@ details[open] summary::after { transform: translateY(.2rem) rotate(225deg) }
 @media (max-width: 22rem) {
   .page-intro .btn { flex: 1 0 100% }
 }
+
+/* Why act before we know: two sides, row by row */
+.why { background: var(--pale); border-radius: .85rem; padding: clamp(1.4rem,3.2vw,2.75rem); margin-bottom: 3.25rem }
+.sides { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); column-gap: 6%; margin-top: 1.3rem }
+.sides > div { display: grid; grid-row: span 4; grid-template-rows: subgrid }
+.sides h3 { font-size: 1.23rem; color: var(--accent); padding-bottom: .8rem }
+.sides p { border-top: 1px solid var(--edge-line); padding: .85rem 0 }
+.why .so { margin: 1rem 0 .6rem; color: var(--ink); font-weight: 600 }
+.writing.one { display: block }
+.writing.one .essay > * { max-width: 46rem }
+@media (max-width: 47rem) { .why { margin-bottom: 2.4rem } .sides { display: block } .sides > div { display: block } .sides > div + div { margin-top: 1.5rem } }
