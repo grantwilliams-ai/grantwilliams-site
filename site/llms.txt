@@ -18,6 +18,7 @@ He believes we should be stewards of AI, not masters. He says plainly that he ca
 ## On this site
 
 - [Home](https://grantwilliams.ai/): his professional work, his AI lab, his AI projects, what he believes about AI welfare, and his games.
+- [Work with me](https://grantwilliams.ai/#work-with-me): people can hire him to test an AI model or tool, run a study, build something or give advice. Help for people with AI companions is free.
 - [AI research](https://grantwilliams.ai/research/): what he attempts to prove. His lab, Graphometer, the Five Moves study, and the computers and robots he works with.
 - [AI stewardship](https://grantwilliams.ai/stewardship/): what he practices. Free tools to save chats, move an AI persona to a new model or give an AI a way to pause, and his projects with long-running AI personas.
 - [Professional work](https://grantwilliams.ai/work/): the way in to his portfolio and his career.
