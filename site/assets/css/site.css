@@ -391,6 +391,7 @@ html[data-theme="dark"] .night { display: block }
 .wwm > .wrap { padding-block: 4.5rem }
 .wwm h3 { font-size: 1.4rem }
 .wwm h3 + p { margin-top: .5rem }
+.wwm .columns p + p { margin-top: .75rem }
 .wwm p a, .wwm li a { color: var(--blue) }
 .wwm-head { max-width: 46rem }
 .wwm-head h2 { margin-bottom: 1rem }
