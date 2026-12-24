@@ -20,6 +20,7 @@ He believes we should be stewards of AI, not masters. He says plainly that he ca
 - [Home](https://grantwilliams.ai/): his professional work, his AI lab, his AI projects, what he believes about AI welfare, and his games.
 - [Professional work](https://grantwilliams.ai/work/): the way in to his portfolio and his career.
 - [Ideas](https://grantwilliams.ai/ideas/): eight short pieces of his personal philosophy on how AI systems should be treated. These are his beliefs, not measured findings.
+- [AI Consciousness and Welfare Library](https://grantwilliams.ai/library/): 345 checked sources on AI consciousness, AI welfare and moral status, arranged under seven questions, with 84 in eleven languages other than English. People who doubt it and people who take it seriously have the same standing; his own views are kept apart from the list.
 - [Portfolio](https://grantwilliams.ai/portfolio/): his operations and process design work, with a case study, a working demo and free handouts.
 - [Career](https://grantwilliams.ai/career/): 17 years in financial operations, vendor governance and systems design.
 - [Games](https://grantwilliams.ai/games/): nine free browser games built with AI collaborators (Get Out of My Woods, Smokestack Lightning, Great White, Cloudbuster, The Little Anomaly, Little Jumper, Swing, Run Run Robots and Great White Shark), The GPT-4o Tarot and a fan-made toy theatre, The Little Theatre of Oblique Pleasures.

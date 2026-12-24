@@ -1014,3 +1014,48 @@ a.ideas-panel:hover .door-enter { color: var(--gold-bright); }
 .lab-actions{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;margin-top:.4rem}
 .lab-actions .door-enter{margin-top:0}
 .lab-actions .door-enter:hover{color:var(--gold-bright)}
+
+/* ---------- 2026-12-24: the library section on the home page (links to /library/) ---------- */
+.lib-feature { display: grid; grid-template-columns: minmax(13rem, 17rem) 1fr; gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: var(--bg-panel); border: 1px solid var(--line-gold); border-top: 3px solid var(--gold); }
+.lib-feature-side { display: flex; flex-direction: column; gap: 1.75rem; }
+.lib-feature-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.lib-feature-facts li { font-family: var(--display); font-weight: 600; font-size: 1.125rem; color: var(--ink-dim);
+  display: flex; align-items: baseline; gap: 0.7rem; }
+.lib-feature-facts strong { font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1; font-weight: 700; color: var(--gold-bright);
+  letter-spacing: -0.02em; min-width: 2.2ch; }
+a.lib-feature-btn { align-self: flex-start; font-family: var(--display); font-weight: 700; font-size: 1.0625rem;
+  background: var(--gold); color: #0a0a0c; border: 2px solid var(--gold); padding: 0.85rem 1.4rem; white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease; }
+a.lib-feature-btn:hover { background: var(--gold-bright); border-color: var(--gold-bright); color: #0a0a0c; }
+a.lib-feature-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.lib-feature-q { list-style: none; counter-reset: libq; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.lib-feature-q li { counter-increment: libq; border-bottom: 1px solid var(--line); }
+.lib-feature-q a { display: flex; gap: 1rem; align-items: baseline; padding: 0.7rem 0.1rem; border-bottom: none;
+  font-family: var(--display); font-weight: 600; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); color: var(--ink); }
+.lib-feature-q a::before { content: counter(libq); color: var(--gold); font-weight: 700; min-width: 1.1rem; }
+.lib-feature-q a:hover { color: var(--gold-bright); }
+.lib-feature-more { margin-top: 1.2rem; color: var(--ink-dim); }
+@media (max-width: 52rem) {
+  .lib-feature { grid-template-columns: 1fr; }
+  .lib-feature-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+  .lib-feature-facts { grid-auto-flow: column; gap: 1.5rem; }
+  .lib-feature-facts li { flex-direction: column; gap: 0.2rem; }
+}
+@media (max-width: 30rem) { .lib-feature-facts { gap: 1.1rem; } .lib-feature-facts li { font-size: 1rem; } }
+
+/* ---------- 2026-12-24: the library line under the home opening, and the "Why act before we know?" grid ---------- */
+.hero-library { margin-top: 1.4rem; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); }
+.hero-library a { color: var(--gold-bright); border-bottom: 1px solid var(--line-gold); font-weight: 500; }
+.hero-library a:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 46rem) { .hero-text > .hero-library { order: 6; margin-top: 1.2rem; } }   /* on a phone it follows the belief line, below the portrait */
+.care-grid { margin-top: 3rem; max-width: 56rem; }
+.care-grid h3 { font-family: var(--display); font-size: 1.5rem; font-weight: 600; margin: 0 0 1.1rem; color: var(--ink); }
+.care-grid table { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--bg-panel); border: 1px solid var(--line-gold); }
+.care-grid th, .care-grid td { width: 50%; text-align: left; vertical-align: top; padding: 1rem 1.25rem; border: 1px solid var(--line); }
+.care-grid th { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; line-height: 1.4; color: var(--gold-bright); background: var(--bg-lift); }
+.care-grid td { color: var(--ink-dim); line-height: 1.6; }
+.care-grid-after { margin-top: 1.1rem; color: var(--ink); }
+#believe .care-grid + .ideas-panel { margin-top: 3rem; }
+@media (max-width: 40rem) { .care-grid th, .care-grid td { padding: 0.8rem 0.8rem; } .care-grid th { font-size: 1rem; } }

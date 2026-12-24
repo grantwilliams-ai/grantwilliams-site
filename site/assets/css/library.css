@@ -1,0 +1,125 @@
+/* ============================================================
+   AI Consciousness and Welfare Library (/library/)
+   Sits on top of constellation.css. Nothing here changes
+   another page.
+   ============================================================ */
+
+.lib-head { max-width: calc(var(--narrow) + 2 * var(--gutter)); }
+.lib-head h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); }
+.lib-head .page-sub { max-width: 46rem; }
+.lib-checked { margin-top: 1.4rem; color: var(--ink-dim); font-size: 1rem; }
+
+/* headings sized for long questions */
+.lib h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0.9rem 0 1rem;
+}
+.lib h3 {
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin: 2.4rem 0 0.9rem;
+}
+.lib .section { padding-top: clamp(3.5rem, 8vh, 5.5rem); }
+.lib-note { color: var(--ink-dim); max-width: 44rem; }
+.lib-count { color: var(--ink-dim); font-size: 1rem; margin-top: 0.6rem; }
+
+/* the seven questions, as a way in */
+.lib-ways { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.lib-ways li { border-bottom: 1px solid var(--line); }
+.lib-ways a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+  padding: 0.85rem 0.2rem; border-bottom: none; color: var(--ink);
+  font-family: var(--display); font-weight: 600; font-size: 1.125rem;
+}
+.lib-ways a:hover { color: var(--gold-bright); }
+.lib-ways .n { color: var(--ink-dim); font-family: var(--body-face); font-weight: 400; font-size: 1rem; white-space: nowrap; }
+
+/* search */
+.lib-search { display: none; margin-top: 2.2rem; }
+.js .lib-search { display: block; }
+.lib-search label { display: block; font-family: var(--display); font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+.lib-search-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.lib-search input {
+  flex: 1 1 16rem; min-width: 0;
+  font: inherit; color: var(--ink); background: var(--bg-panel);
+  border: 1px solid var(--line-gold); padding: 0.7rem 0.9rem; border-radius: 0;
+}
+.lib-search input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lib-search button {
+  font-family: var(--display); font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.06em;
+  color: var(--ink); background: var(--bg-lift); border: 1px solid var(--line); padding: 0.7rem 1.1rem; cursor: pointer;
+}
+.lib-search button:hover { border-color: var(--gold); color: var(--gold-bright); }
+.lib-search-status { margin-top: 0.6rem; color: var(--ink-dim); font-size: 1rem; min-height: 1.6em; }
+
+/* the signed note */
+.lib-stand {
+  margin-top: 2.6rem; padding: 1.5rem 1.6rem;
+  background: var(--bg-panel); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+}
+.lib-stand h2 { font-size: 1.25rem; letter-spacing: 0; margin: 0 0 0.7rem; }
+.lib-stand p { color: var(--ink-dim); margin-bottom: 0.9em; }
+.lib-stand p:last-child { margin-bottom: 0; }
+.lib-stand .sig { color: var(--ink); font-family: var(--display); font-weight: 600; }
+
+/* start here */
+.lib-start { margin: 0; padding-left: 1.5rem; }
+.lib-start li { margin: 0.45rem 0; color: var(--ink-dim); padding-left: 0.2rem; }
+.lib-start li::marker { color: var(--gold); font-family: var(--display); font-weight: 600; }
+.lib-start .by { color: var(--ink-dim); }
+
+/* one source */
+.lib-list { list-style: none; margin: 0; padding: 0; }
+.src { padding: 1.15rem 0 1.2rem; border-top: 1px solid var(--line-soft); }
+.src:first-child { border-top: none; padding-top: 0.3rem; }
+.src-t { font-family: var(--display); font-weight: 600; font-size: 1.1875rem; line-height: 1.35; }
+.src-tr { color: var(--ink-dim); }
+.src-m { color: var(--ink-dim); font-size: 1rem; margin-top: 0.3rem; line-height: 1.55; }
+.src-m .k { color: var(--gold-bright); }
+.src-d { color: var(--ink-dim); margin-top: 0.45rem; }
+.src-p { color: var(--ink-dim); font-size: 1rem; margin-top: 0.5rem; }
+.src:target { background: var(--bg-panel); box-shadow: -0.9rem 0 0 var(--bg-panel), 0.9rem 0 0 var(--bg-panel), inset 0 0 0 0 transparent; outline: 1px solid var(--line-gold); outline-offset: 0.5rem; }
+
+/* folded lists */
+.lib details { margin-top: 2rem; border: 1px solid var(--line); background: var(--bg-panel); }
+.lib details > summary {
+  cursor: pointer; padding: 0.95rem 1.2rem; list-style: none;
+  font-family: var(--display); font-weight: 600; font-size: 1.0625rem; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+}
+.lib details > summary::-webkit-details-marker { display: none; }
+.lib details > summary::after { content: "Show"; color: var(--gold-bright); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.06em; }
+.lib details[open] > summary::after { content: "Hide"; }
+.lib details > summary:hover { color: var(--gold-bright); }
+.lib details > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lib details > .lib-list { padding: 0.4rem 1.2rem 0.6rem; border-top: 1px solid var(--line); }
+.lib-voices details { margin-top: 0.8rem; }
+
+/* how the list was made */
+.lib-how dl { margin-top: 0.4rem; }
+.lib-how dt { font-family: var(--display); font-weight: 600; color: var(--ink); margin-top: 1.5rem; }
+.lib-how dd { color: var(--ink-dim); margin-top: 0.3rem; }
+.lib-dl { display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; margin-top: 1.4rem; }
+
+/* while searching */
+.lib.is-searching .lib-start-wrap,
+.lib.is-searching .lib-hide-on-search { display: none; }
+.lib [hidden] { display: none !important; }
+
+@media (max-width: 40rem) {
+  .lib-ways a { flex-direction: column; gap: 0.1rem; }
+  .lib details > .lib-list { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .lib details > summary { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .src:target { box-shadow: none; outline-offset: 0.3rem; }
+}
+
+@media print {
+  .site-header, .lib-search, .site-footer nav { display: none; }
+  .lib details > .lib-list { display: block; }
+}
