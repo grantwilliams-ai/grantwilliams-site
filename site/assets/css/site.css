@@ -274,7 +274,7 @@ address { font-style: normal; color: #dbe5e9; font-size: 1.0625rem }
   .nav a { font-size: 1rem; padding-inline: .1rem }
   .contact svg { display: none }
   .intro .wrap { display: flex; flex-direction: column }
-  .greeting { width: 100%; padding-block: 1.85rem .8rem }
+  .greeting { width: 100%; padding-block: 1.2rem .7rem }
   .greeting h1 { font-size: clamp(2.6rem, 12.1vw, 3.75rem); margin: .58rem 0 .74rem -.03em }
   .bio { line-height: 1.5 }
   .label { font-size: .834rem }
@@ -282,10 +282,10 @@ address { font-style: normal; color: #dbe5e9; font-size: 1.0625rem }
   .location svg { width: 1rem; height: auto }
   .btn { min-height: 2.875rem; font-size: 1rem }
   .greeting .actions { margin-top: 1rem }
-  .river { position: relative; width: 113vw; height: auto; aspect-ratio: 880 / 420; right: auto; margin: -.65rem 0 0 calc(-13vw - var(--edge)) }
-  .river::before { mask-image: none }
-  .portrait { border-width: 4px; top: 48.8%; width: 35% }
-  .paths { padding-block: 1.45rem 1.75rem }
+  .river { position: relative; width: 113vw; height: auto; aspect-ratio: 880 / 275; right: auto; margin: -.35rem 0 0 calc(-13vw - var(--edge)) }
+  .river::before { mask-image: linear-gradient(transparent, #000 14%); background-size: 100% 153%; background-position: center 24% }
+  .portrait { border-width: 3px; top: 50%; width: 26% }
+  .paths { padding-block: 1rem 1.75rem }
   .features { grid-template-columns: 1fr; gap: 1.25rem }
   .feature > div { padding: 1.17rem 1.2rem 1.25rem }
   .feature h2 { font-size: 1.78rem; margin: .35rem 0 .5rem }
