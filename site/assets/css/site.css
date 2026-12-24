@@ -385,3 +385,25 @@ html[data-theme="dark"] .night { display: block }
 .thesis blockquote { max-width: 54rem; margin: 1.1rem auto 0; font: italic clamp(1.6rem, 2.7vw, 2.3rem)/1.4 var(--serif); color: var(--ink); text-wrap: balance }
 .thesis strong { font-weight: 400; color: var(--rust) }
 @media (max-width: 47rem) { .thesis .wrap { padding-block: 2.7rem } }
+
+/* ---------- Work with me, on the home page ---------- */
+.wwm { border-top: 1px solid var(--hair) }
+.wwm > .wrap { padding-block: 4.5rem }
+.wwm h3 { font-size: 1.4rem }
+.wwm h3 + p { margin-top: .5rem }
+.wwm p a, .wwm li a { color: var(--blue) }
+.wwm-head { max-width: 46rem }
+.wwm-head h2 { margin-bottom: 1rem }
+.wwm .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 6%; margin-top: 2.2rem }
+.wwm-free { margin-top: 2.4rem; padding: 1.6rem 1.8rem; border-radius: .85rem; background: var(--card); border: 1px solid var(--card-line) }
+.wwm-free p { max-width: 58rem }
+.wwm-how { margin-top: 2.4rem }
+.wwm-how ul { display: grid; gap: .55rem; max-width: 52rem; margin-top: .8rem; padding-left: 1.2rem }
+.wwm-go { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid var(--hair) }
+.wwm-go .actions { margin-top: 1.1rem }
+@media (max-width: 47rem) { .wwm > .wrap { padding-block: 2.7rem } .wwm .columns { display: block; margin-top: 1.6rem } .wwm .columns > div + div { margin-top: 1.6rem } .wwm-free { padding: 1.25rem } }
+
+/* four links: two rows of two */
+.contact-links:has(a:nth-of-type(4)) { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .1rem 2rem }
+.contact-links:has(a:nth-of-type(4)) a { justify-content: start }
+.contact-row .hello { max-width: 30rem }
