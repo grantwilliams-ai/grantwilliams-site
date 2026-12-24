@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 150">
+  <title>A waterwheel turning in a moonlit stream among the pines</title>
+  <defs>
+    <linearGradient id="sky" x2=".1" y2="1"><stop stop-color="#0e243c"/><stop offset=".5" stop-color="#2e6270"/><stop offset="1" stop-color="#43897e"/></linearGradient>
+    <linearGradient id="pool" x2="0" y2="1"><stop stop-color="#55978a"/><stop offset=".45" stop-color="#225963"/><stop offset="1" stop-color="#0c3440"/></linearGradient>
+    <linearGradient id="rim" x2=".45" y2="1"><stop stop-color="#ffc558"/><stop offset=".65" stop-color="#d77421"/><stop offset="1" stop-color="#914120"/></linearGradient>
+    <linearGradient id="fall" x2=".1" y2="1"><stop stop-color="#b1ebe3"/><stop offset=".32" stop-color="#4ab3b9"/><stop offset="1" stop-color="#166187"/></linearGradient>
+    <path id="fir" d="M0-53l-3 13 2-1-6 11 4-2-6 10 5-2-8 11 6-2-9 11 8-1 5-2 1 7h2l1-7 6 2 6 1-8-10 5 1-8-11 6 2-6-10 4 2-6-11 2 1Z"/>
+    <g id="wood"><use xlink:href="#fir" transform="translate(0 0) scale(0.48)"/><use xlink:href="#fir" transform="translate(8 2) scale(0.73)"/><use xlink:href="#fir" transform="translate(16 2) scale(0.57)"/><use xlink:href="#fir" transform="translate(24 0) scale(0.35)"/><use xlink:href="#fir" transform="translate(30 1) scale(0.49)"/><use xlink:href="#fir" transform="translate(40 3) scale(0.86)"/><use xlink:href="#fir" transform="translate(52 1) scale(0.62)"/><use xlink:href="#fir" transform="translate(57 3) scale(0.43)"/></g>
+    <path id="gull" d="M-13-3Q-6-4 0 1 5-5 14-5 6-3 0 4-6-1-13-3Z"/>
+    <g id="paddle">
+      <path fill="#522b29" stroke="#1a1824" stroke-width="1.7" d="M-4 0l.5-50h7L4 0zM-6-54H6v8H-6z"/>
+      <path fill="url(#rim)" d="M-2-1l-.5-44H2L0-1zM-5-53H5v3H-5z"/>
+    </g>
+    <g id="quarter"><use xlink:href="#paddle" transform="rotate(0)"/><use xlink:href="#paddle" transform="rotate(30)"/><use xlink:href="#paddle" transform="rotate(60)"/></g>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h420v150H0z"/>
+  <g stroke-linecap="round" stroke="#fff3d1">
+    <path opacity=".72" d="M5 42h.1M378 16h.1M14 34h.1M296 2h.1M303 14h.1M0 40h.1M240 43h.1M376 8h.1M329 11h.1M362 7h.1M406 29h.1M123 26h.1M299 37h.1M16 20h.1M254 24h.1M247 18h.1M325 18h.1M377 11h.1M264 9h.1M322 8h.1M125 14h.1M245 16h.1M256 20h.1M15 44h.1M26 1h.1M81 31h.1M246 26h.1M215 20h.1M247 23h.1M345 8h.1M247 9h.1M366 30h.1M330 21h.1M267 4h.1M20 5h.1M51 1h.1M2 7h.1M100 26h.1M115 26h.1"/>
+    <path stroke-width="1.7" d="M119 4h.1M241 4h.1M83 13h.1M326 34h.1M52 46h.1M58 3h.1M131 21h.1M173 4h.1M289 20h.1M161 15h.1"/>
+  </g>
+  <path fill="#fff2c5" d="M102 9l.8 2.2 2.2 .8-2.2 .8-.8 2.2-.8-2.2-2.2-.8 2.2-.8ZM169 4l.8 2.2 2.2 .8-2.2 .8-.8 2.2-.8-2.2-2.2-.8 2.2-.8ZM235 7l.8 2.2 2.2 .8-2.2 .8-.8 2.2-.8-2.2-2.2-.8 2.2-.8ZM360 11l.8 3.2 3.2 .8-3.2 .8-.8 3.2-.8-3.2-3.2-.8 3.2-.8Z"/>
+  <circle cx="302" cy="53" r="27" fill="#fff0c0"/>
+  <g fill="#365c71">
+    <path d="M48 11l34-3q15-9 33-2 11-2 18 2l19 3-59 1zm212 34 19-3 35 1-14 2zm45-9 42-6q10-7 19-5 12-8 26-3l28 8v6z"/>
+  </g>
+  <g fill="#88bbbb">
+    <use xlink:href="#gull" transform="translate(266 23) rotate(-8) scale(0.67)"/><use xlink:href="#gull" transform="translate(247 16) rotate(8) scale(0.39)"/>
+  </g>
+  <path fill="#315b65" d="M0 27l47 5 26-6 65 23 26-4 64 15 54 15 21-9 14 2 42-19 17 2 44-18v86H0Z"/>
+  <path fill="#214957" d="M0 40l83-2 44 13 21 1 80 24 88 5 57-23 47-13v69H0Z"/>
+  <g fill="#21434d"><use xlink:href="#wood" transform="translate(52 68) scale(0.8)"/><use xlink:href="#wood" transform="translate(110 78) scale(0.62)"/><use xlink:href="#wood" transform="translate(151 82) scale(0.55)"/><use xlink:href="#wood" transform="translate(259 94) scale(0.46)"/><use xlink:href="#wood" transform="translate(285 89) scale(0.54)"/><use xlink:href="#wood" transform="translate(313 78) scale(0.49)"/><use xlink:href="#wood" transform="translate(341 74) scale(0.78)"/></g>
+  <path fill="#133743" d="M0 52l122 15 28 8 36 3 68 18 45-10 121-35v71H0Z"/>
+  <g fill="#133743"><use xlink:href="#wood" transform="translate(287 96) scale(0.8)"/><use xlink:href="#wood" transform="translate(335 86) scale(1.23)"/><use xlink:href="#wood" transform="translate(8 77) scale(1.09)"/></g>
+  <path fill="#0b2a34" d="M0 49l112 26 36 19 61 3 33 10 51-9 64-17 63-21v67H0Z"/>
+  <path fill="url(#pool)" d="M0 107h420v43H0z"/>
+  <path fill="#f3d897" d="M249 107h90l-35 4 16 1-47 3 20-5-35-1zm7 13 63-5-28 5 13 2-69 1zm-18 11 34-4 31 1-23 3z"/>
+  <g fill="#0a212a">
+    <use xlink:href="#fir" transform="translate(309 111) scale(0.68)"/><use xlink:href="#fir" transform="translate(335 119) scale(1.55)"/><use xlink:href="#fir" transform="translate(358 117) scale(1.2)"/>
+    <use xlink:href="#fir" transform="translate(381 121) scale(2.1)"/><use xlink:href="#fir" transform="translate(407 124) scale(2.7)"/>
+    <path d="M420 81l-54 12-33 14-44 5 32 3-36 5 135 16z"/>
+  </g>
+  <!-- Timber channel -->
+  <path fill="#1a1824" d="M0 18l182 5v12L0 32zm78 9 9 2-5 85-13 3zm45 2 10 2-6 81-11 2z"/>
+  <path fill="none" stroke="#522b29" stroke-width="6" d="M77 80l48-48M80 31l42 58m6-22 34-34"/>
+  <path stroke="#b96a2b" d="M83 36l41 49m-43-11 41-42m9 30 26-27"/>
+  <path fill="#844224" d="M0 20l182 5v7L0 29zm79 12 4 1-5 72-4 2zm45 2h4l-6 73-4 3z"/>
+  <path fill="#ffce6c" d="M0 22l182 5v1L0 23zm80 11-4 60-1-1 4-59zm45 2-4 62-1 8 4-70z"/>
+  <path stroke="#1a1824" stroke-width="4" d="M61 19v13m23-12v13m29-12v12m15-12v13m29-12v12m18-11v12"/>
+  <!-- Far rim and buckets -->
+  <path fill="#1a1824" d="M217 75l56 42-4 7-55-42zm41 36 16-1 14 14-36 1z"/>
+  <path fill="#522b29" d="M223 81l44 31-4 1z"/>
+  <path fill="#1b4753" d="M256 113l18-3 9 9-9-4-12 2zM264 125l18-7 11 5z"/>
+  <g stroke="#1a1824" fill="none">
+    <path stroke-width="11" d="M167 120l33-40 58 43"/>
+    <ellipse cx="200" cy="80" rx="45" ry="46" stroke-width="10"/>
+  </g>
+  <path fill="#522b29" stroke="#1a1824" stroke-width="2" d="M199 26h18v9h-18zm-27 7h20l4 7-19 3zm-18 23 15-5 7 7-18 4zm0 45 18 2 2 8-16-3zm17 22 18-2 4 6-15 2z"/>
+  <path fill="#1a1824" d="M149 84h16l6 9-20-1zm8 22h17l12 12-20-3zm17 14 16 2 18 8-21-1z"/>
+  <path fill="url(#fall)" d="M0 13l54 3 14-2 44 3 46-2q24-1 42 13c-13 8-35 28-35 53l-6-12q-4 20 13 45l-19 6q-18-26-8-57 5-23 22-36l-23-4L0 20z"/>
+  <path fill="#c0f4ec" d="M47 18l39-1 17 3zm50 2 64-3q24 0 32 12-12-9-33-8zm74 7h11q-38 21-34 68-15-26 23-68zm2 13q-12 13-19 39l-2-11q6-20 21-28z"/>
+  <path fill="#1a1824" d="M146 76h20l1 7-20-1zm6 23 15-3 5 6-16 3zm6-51 16 4-2 5-19-4z"/>
+  <path fill="#944228" d="M146 76l17 2-14 1zm6 23 15-3-12 5zm6-51 15 5-17-2z"/>
+  <path fill="#c0f4ec" d="M157 43l3-8 14 2-7-2q-2-5-6-6l14 4 7-5-2 9zm-5 37-4 11-1-7-6 12 3-15zm-4-4-6-10 7 6 8-7-3 8 10 3z"/>
+  <!-- Mill wheel -->
+  <g transform="translate(217 80)">
+    <use xlink:href="#quarter" transform="rotate(0)"/>
+    <use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/>
+    <use xlink:href="#quarter" transform="rotate(270)"/>
+    <g fill="none">
+      <circle r="44" stroke="#1a1824" stroke-width="12"/>
+      <circle r="44" stroke="url(#rim)" stroke-width="8.5"/>
+      <circle r="47" stroke="#ffce6c" stroke-width="1.6"/>
+      <circle r="44" stroke="#522b29" stroke-width="2.5" stroke-linecap="round" stroke-dasharray=".2 22.84"/>
+    </g>
+    <circle r="13" fill="#522b29" stroke="#1a1824" stroke-width="3"/>
+    <circle r="9" fill="url(#rim)"/>
+    <path fill="#1a1824" d="M-5-3l5-3 5 3v6L0 6l-5-3z"/>
+    <path stroke="#ffe496" stroke-width="1.7" d="M-5-8l5-1 3 1" fill="none"/>
+  </g>
+  <path fill="#164655" d="M105 109l57 1 29 14 53 2 33-2-29 7-14 1 1 5-126-2zm164 30 83-11 21 19z"/>
+  <path fill="#52a9ba" d="M98 117q16-6 34 0l-6-9 15 7 6-22 4 15 5-26 5 28 7-6-1 10 13-4-3 9 12-2-3 6 73 7-76 4-74-6z"/>
+  <path fill="#c0f4ec" d="M113 119l21 1-5-9q6 2 11 9-3-13-13-19 15 4 20 17l4-14 3 10q6-10 15-10l-8 13q10-7 19-6l-10 10q11-5 23 1l-8 3 58 2-98 3 19-3-35-1zm20 16 58-3-11 3 25 1-32 2zm68 8 34-4 21 1-36 4z"/>
+  <path fill="#124452" d="M199 135l40-4-7 6h-14z"/>
+  <path fill="#c0f4ec" d="M210 130l21-2 13-6-5 6 15-1-9 4 22 2-39 1z"/>
+  <path stroke="#c0f4ec" stroke-linecap="round" stroke-width="3.5" d="M119 102h.2m19-15h.3m-7 11h.2m39 6h.1m8 3h.4M180 13h.2m11 3h.4m6 5h.2M133 76h.4m10-21h.2"/>
+  <!-- Banks -->
+  <g fill="#061820">
+    <use xlink:href="#fir" transform="translate(15 122) scale(2.45)"/><use xlink:href="#fir" transform="translate(43 118) scale(1.43)"/><use xlink:href="#fir" transform="translate(65 120) scale(0.93)"/><use xlink:href="#fir" transform="translate(93 122) scale(0.68)"/>
+    <path d="M0 81l48 15 51 16 10-2 14 9 22 4-10 5-42 3 40 4-17 3 49 12H0zm420 8-41 21-29 4-17 11-17 3 28 4-54 9-62 9h192z"/>
+  </g>
+  <path fill="#164449" d="M34 109l66 3 9-2 14 9-16-3-46-1zm39 10 39 9-24-2zm214 26 57-13 18 2-35 2zm44-19 19-12 27-3-23 6z"/>
+  <path fill="#0a212a" d="M358 132q-3-15-15-30 13 6 19 18l-2-24 6 18 10-14-9 27 26 3-58 9zM30 130l18-6-7-29 12 20-1-32 7 26 9-12-9 24 34 5-25-1z"/>
+  <path stroke="#ffbc4c" stroke-width="2.6" stroke-linecap="round" d="M58 115h.5m16 12h.5m11-5h.4m8-14h.3m-65-8h.1m41 39h.3m242-23h.3m19 21h.2m8-18h.4m10 6h.6m15-21h.3m9 16h.2m-66 20h.1"/>
+  <path fill="white" filter="url(#grain)" opacity=".33" style="mix-blend-mode:soft-light" d="M0 0h420v150H0z"/>
+</svg>

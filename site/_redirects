@@ -27,13 +27,11 @@
 /the-infinite-proch / 301
 /the-infinite-proch/ / 301
 
-# old top-level pages -> home sections
+# old top-level pages -> home sections (/research/ is a real page again since 2026-12-24)
 /about /#about 301
 /about/ /#about 301
 /projects /#built 301
 /projects/ /#built 301
-/research /#measured 301
-/research/ /#measured 301
 /connect /#connect 301
 /connect/ /#connect 301
 

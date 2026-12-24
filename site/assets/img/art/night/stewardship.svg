@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 150">
+  <title>A lamplit cabin among the pines</title>
+  <defs>
+    <linearGradient id="sky" x2=".08" y2="1">
+      <stop stop-color="#0d1f36"/><stop offset=".61" stop-color="#1d4157"/><stop offset="1" stop-color="#2d5a62"/>
+    </linearGradient>
+    <linearGradient id="field" x2=".25" y2="1">
+      <stop stop-color="#3a6858"/><stop offset="1" stop-color="#10333a"/>
+    </linearGradient>
+    <path id="tree" d="M0-69l-2 11h1l-4 8 3-1-6 10 5-2-6 8 3-1-7 8 5-1 3-2-6 8-5 5 10-3-12 11 8-1 7-2L-2 0h4l1-14 6 2 8 1-7-8-2-2 6 1-6-7-3-5 8 3-7-9 3 1-6-8 4 1-5-10 2 2-3-10Z"/>
+    <g id="trees">
+      <use xlink:href="#tree" transform="translate(3 2) scale(.43)"/>
+      <use xlink:href="#tree" transform="translate(14 5) scale(.66)"/>
+      <use xlink:href="#tree" transform="translate(25 3) scale(.47)"/>
+      <use xlink:href="#tree" transform="translate(39 6) scale(.77)"/>
+      <use xlink:href="#tree" transform="translate(55 1) scale(.52)"/>
+      <use xlink:href="#tree" transform="translate(68 3) scale(.68)"/>
+    </g>
+    <path id="bird" fill="#7296a0" d="M-9-1Q-6-2 0 1Q6-4 11-3L4 0 0 3Z"/>
+    <pattern id="logs" width="6" height="4" patternUnits="userSpaceOnUse"><path fill="#432e21" d="M0 0h6v1H0z"/></pattern>
+    <pattern id="needles" width="20" height="18" patternUnits="userSpaceOnUse"><path fill="#1b424e" d="M0 18L10 0l10 18z"/></pattern>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h420v150H0z"/>
+  <g fill="#fff3d1"><circle cx="195" cy="20" r="0.4" opacity="0.59"/><circle cx="283" cy="18" r="0.6" opacity="0.95"/><circle cx="37" cy="28" r="0.8" opacity="0.85"/><circle cx="304" cy="11" r="0.6" opacity="0.98"/><circle cx="178" cy="11" r="0.4" opacity="0.56"/><circle cx="213" cy="45" r="0.8" opacity="0.53"/><circle cx="288" cy="39" r="0.4" opacity="0.96"/><circle cx="88" cy="13" r="0.6" opacity="0.94"/><circle cx="322" cy="44" r="0.6" opacity="0.64"/><circle cx="338" cy="12" r="0.4" opacity="0.94"/><circle cx="27" cy="20" r="0.6" opacity="0.57"/><circle cx="102" cy="36" r="0.4" opacity="0.98"/><circle cx="6" cy="37" r="0.4" opacity="0.95"/><circle cx="88" cy="3" r="0.4" opacity="0.57"/><circle cx="382" cy="26" r="0.8" opacity="0.75"/><circle cx="383" cy="22" r="0.6" opacity="0.60"/><circle cx="319" cy="35" r="0.4" opacity="0.59"/><circle cx="255" cy="46" r="0.4" opacity="0.63"/><circle cx="285" cy="41" r="0.8" opacity="0.63"/><circle cx="414" cy="48" r="0.4" opacity="0.93"/><circle cx="170" cy="44" r="0.4" opacity="0.81"/><circle cx="22" cy="19" r="0.8" opacity="0.76"/><circle cx="237" cy="34" r="0.6" opacity="0.55"/><circle cx="367" cy="19" r="0.4" opacity="0.70"/><circle cx="410" cy="29" r="0.4" opacity="0.69"/><circle cx="254" cy="3" r="0.4" opacity="0.61"/><circle cx="187" cy="18" r="0.4" opacity="0.65"/><circle cx="121" cy="26" r="0.4" opacity="0.51"/><circle cx="326" cy="39" r="0.6" opacity="0.67"/><circle cx="324" cy="28" r="0.4" opacity="0.71"/><circle cx="99" cy="46" r="0.6" opacity="0.75"/><circle cx="398" cy="28" r="0.4" opacity="0.83"/><circle cx="74" cy="41" r="0.6" opacity="0.51"/><circle cx="391" cy="39" r="0.6" opacity="0.97"/><circle cx="410" cy="30" r="0.4" opacity="0.52"/><circle cx="190" cy="38" r="0.6" opacity="0.81"/><circle cx="402" cy="19" r="0.4" opacity="0.74"/><circle cx="118" cy="46" r="0.8" opacity="0.78"/><circle cx="291" cy="6" r="0.6" opacity="0.57"/><circle cx="236" cy="39" r="0.8" opacity="0.94"/><circle cx="74" cy="35" r="0.8" opacity="0.94"/><circle cx="208" cy="7" r="0.4" opacity="0.64"/></g><circle cx="154" cy="58" r="34" fill="#fff6c6"/>
+  <path fill="#29495d" d="M64 46l38-3q7-6 21-4 5-7 16 0l31 5zm72-12 42-3 29 1-12 2zm194 8-63-3 30-3q0-8 26-7 17-10 50-6l37 16z"/>
+  <path fill="#233f55" d="M89 22l65 2-73 3-39-3zm151 26 79-2 27 2-20 2z"/>
+  <use xlink:href="#bird" transform="translate(184 17) scale(.75)"/>
+  <use xlink:href="#bird" transform="translate(202 28) scale(.52)"/>
+  <use xlink:href="#bird" transform="translate(119 33) scale(.5) rotate(15)"/>
+  <path fill="#2a505f" d="M0 50l34 8 27 8 17-4 28 6 24 11 25-5 44 15 34-30 43-8 18-9 33 8 19-9 39 13 35-11v103H0Z"/>
+  <path fill="#214453" d="M0 53l82 10 68 24 59-1 14-12 25-2 17-7 24-2 42-14 34 8 55-7v100H0Z"/>
+  <path fill="#193a47" d="M0 55l84 15 60 18 64 13 60-16 66-18 86-16v89H0Z"/>
+  <g fill="#1b424e">
+    <use xlink:href="#trees" transform="translate(66 82) scale(.48)"/>
+    <use xlink:href="#trees" transform="translate(104 94) scale(.38)"/>
+    <use xlink:href="#trees" transform="translate(138 99) scale(.37)"/>
+    <use xlink:href="#trees" transform="translate(272 87) scale(.53)"/>
+    <use xlink:href="#trees" transform="translate(305 78) scale(.54)"/>
+  </g>
+  <path fill="#12313d" d="M0 69l74 9 45 17 76 6 93-10 77-13 55-21v92H0Z"/>
+  <g fill="#12313d">
+    <use xlink:href="#trees" transform="translate(31 94) scale(1.08)"/>
+    <use xlink:href="#trees" transform="translate(99 103) scale(.67)"/>
+    <use xlink:href="#trees" transform="translate(147 106) scale(.48)"/>
+    <use xlink:href="#trees" transform="translate(267 100) scale(.83)"/>
+    <use xlink:href="#trees" transform="translate(318 91) scale(1.24)"/>
+  </g>
+  <path fill="url(#field)" d="M0 129q178-42 361-31l59 19v33H0Z"/>
+  <path fill="#11333a" d="M0 100l43-3 50 10 70-3-38 5 90-3-75 6 13 4-66 12zm248 9 45-5 55-8 61 7-100 12-26-2 29-6z"/>
+  <path fill="#e3ad55" d="M221 103q-33 8-9 10c52 4 38 11 1 17s-41 10-24 20h-44q-4-15 57-24c38-6 46-7 8-10q-30-4 7-13Z"/>
+  <!-- Smoke -->
+  <path fill="#9fb4bd" opacity=".84" d="M252 47c-12-11 3-17 11-20s17-3 23-12q-2 9-18 14c-18 8-8 12-12 18z"/>
+  <path d="M247 35c1-13 21-9 25-18" stroke="#9fb4bd" opacity=".7" fill="none"/>
+  <!-- Cabin -->
+  <path fill="#102f32" d="M165 81l47-40h52l24 38-7 1v23l-59 3-47-2V80Z"/>
+  <path fill="#713e24" d="M177 77l35-31 11 33v25h-46z"/>
+  <path fill="#b35c23" d="M196 80l22-31 24 32v24h-46z"/>
+  <path fill="url(#logs)" d="M196 80l22-31 24 32v24h-46z"/>
+  <path fill="#583220" d="M242 80h35v21l-35 4z"/>
+  <path fill="#0c3032" d="M163 82l39-43h60l26 41-49 1-22-30-22 30Z"/>
+  <path fill="#21454c" d="M180 74l29-33h7l-26 32zm43-32h36l24 34-28-3z"/>
+  <path fill="#965325" d="M249 56V42h10v16z"/><path d="M246 43v-3h16v3z" fill="#0c1f24"/>
+  <path fill="none" stroke="#f9bd61" stroke-width="2.4" d="M169 77l35-37h57m-73 43 30-39 27 39"/>
+  <g stroke="#251e22" stroke-width="2.5" fill="#ffd05c">
+    <path d="M212 105V84h12v21m-22-22h8v12h-8zm26 0h8v12h-8zm-51 0h10v12h-10zm75 0h7v10h-7zm13 0h7v10h-7z"/>
+    <rect x="213" y="65" width="10" height="11"/>
+  </g>
+  <path stroke="#4d361e" d="M218 65v10m-4-5h8m-20 18h9m-34 0h11m40 0h8m15 0h9m4 0h8" />
+  <path stroke="#0c1f24" stroke-width="3" d="M239 78v25m36-24v20m-79-20v25m-20-5h35m15 0h15m-29 4h13m-16 3h19"/>
+  <g fill="#0a242b">
+    <use xlink:href="#trees" transform="translate(14 105) scale(1.7)"/>
+    <use xlink:href="#trees" transform="translate(337 105) scale(1.54)"/>
+    <use xlink:href="#tree" transform="translate(298 109) scale(1.27)"/>
+    <use xlink:href="#tree" transform="translate(154 109) scale(.88)"/>
+    <path d="M0 85l52 9 57 19 65 8-77 8-46 21H0Zm420 3-63 12-68 6-21 7 54-2-53 20 151 15z"/>
+  </g>
+  <g fill="#061820">
+    <path d="M0 90l60 10 77 41-58-7 57 16H0Zm420 17-69 6-49 15-35 4-56 18h209z"/>
+    <use xlink:href="#trees" transform="translate(2 119) scale(1.53)"/>
+    <use xlink:href="#tree" transform="translate(17 119) scale(2.1)"/>
+    <use xlink:href="#tree" transform="translate(398 120) scale(2.34)"/>
+    <use xlink:href="#tree" transform="translate(359 135) scale(1.62)"/>
+    <use xlink:href="#trees" transform="translate(299 137) scale(.64)"/>
+  </g>
+  <path stroke="#f3ba4b" stroke-linecap="round" stroke-width="2.5" d="M121 120h.5m3-4h.1m14-6h.1m25 14h.5m-48 7h.3m-23 6h.4m-18-19h.5m187 22h.8m8-3h.3m12-14h.2m3-9h.2m14 9h.1m-20 19h.3m21-3h.4m22-14h.7"/>
+  <path fill="white" filter="url(#noise)" opacity=".33" style="mix-blend-mode:soft-light" d="M0 0h420v150H0z"/>
+</svg>

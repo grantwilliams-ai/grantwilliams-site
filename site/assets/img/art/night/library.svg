@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 174">
+  <title>Books and a reading lamp</title>
+  <circle cx="204" cy="85" r="80" fill="#2b4055"/>
+  <path d="M27 156h317" stroke="#e9dfc6" stroke-width="2.6"/>
+  <path d="M2 162h69m24 0h89m66 0h111m-239 6h190" stroke="#51657a" stroke-width="1.5"/>
+  <g stroke-width="2.4" stroke="#e9dfc6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M44 155h62q-1-10-30-10L61 77l45-41M65 145L51 75l52-46" fill="#1d4765"/>
+    <circle cx="56" cy="76" r="7" fill="#e8903d"/>
+    <circle cx="56" cy="76" r="1.4"/>
+    <g transform="translate(111 40) rotate(-29)">
+      <circle r="8.5" cy="18" fill="#fff0a6"/>
+      <path d="M-26 21q6-19 18-21v-11q9-5 17 0V0q11 1 17 21z" fill="#176456"/>
+      <path d="M-26 15h52v6h-52z" fill="#5aa391"/>
+      <path stroke="#dce5bf" d="M-7 5q-6 4-7 7"/>
+    </g>
+    <path d="M116 83l-1 9m17-13 4 9m8-16 8 6" stroke="#e48723"/>
+    <g>
+      <path d="M200 25h22v130h-22z" fill="#4689a6"/>
+      <path d="M206 28v123m-5-110h20m-20 96h20" stroke="#154260"/>
+      <path d="M212 57v51M200 35h21m-21 108h21" stroke="#e8edd6"/>
+      <path d="M222 44h19v111h-19z" fill="#f9b746"/>
+      <path d="M226 58h11v26h-11z" fill="#fff0c7"/>
+      <path d="M222 132h19m-19 7h19"/>
+    </g>
+    <g transform="translate(180 154) rotate(-13)">
+      <path d="M-3-101h22V0H-3Z" fill="#d85d39"/>
+      <path d="M-3-97h22m-22 81h22m-22 6h22" stroke="#ffd799"/>
+      <path d="M3-86h10v34H3z" fill="#913e36"/>
+    </g>
+    <g>
+      <path d="M181 154H94q-16-10 0-21h87v4h-4v13h4z" fill="#e9dfc6"/>
+      <path d="M178 150h-72v-13h72Z" fill="#fae7ba"/>
+      <path d="M99 132q3-9 0-18h78q9 11 0 18Z" fill="#f4b44e"/>
+      <path d="M99 118h69v10H99Z" fill="#fff4dc"/>
+      <path d="M171 113H89q-11-9 0-16h82v4h-3v8h3Z" fill="#217969"/>
+      <path d="M104 101h64v8h-64Z" fill="#fff4d7"/>
+      <path d="M125 101h10v23l-5-4-5 4Z" fill="#ed7245"/>
+    </g>
+    <path d="M289 118q-14-31-3-59m0 59q11-39 30-46m-33 45q-3-22-23-31" fill="none"/>
+    <path d="M284 79q-20-13 7-42 9 26-7 42zm11 17q0-29 36-36-7 24-36 36zm-17 9q-24-1-27-30 21 6 27 30z" fill="#3c8b73"/>
+    <path d="M265 117h46l-7 38h-32Z" fill="#df6d44"/>
+    <path d="M263 113h50v8h-50z" fill="#ffb766"/>
+    <path d="M276 127l3 21" stroke="#ffd490"/>
+  </g>
+</svg>
