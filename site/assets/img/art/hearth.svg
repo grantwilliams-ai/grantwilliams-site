@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
+  <title>The Hearth, with an open door and a little robot at the window</title>
+  <defs>
+    <linearGradient id="sky" x2=".06" y2="1">
+      <stop stop-color="#66b7b8"/><stop offset=".47" stop-color="#ffe3a0"/><stop offset="1" stop-color="#fca757"/>
+    </linearGradient>
+    <linearGradient id="lawn" x2=".3" y2="1">
+      <stop stop-color="#f9cc58"/><stop offset="1" stop-color="#408465"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".8" y2=".5">
+      <stop stop-color="#f28a45"/><stop offset="1" stop-color="#a23d2d"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#ffefab"/><stop offset="1" stop-color="#ffaf39"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffb32e" stop-opacity=".55"/><stop offset="1" stop-color="#ff9c28" stop-opacity="0"/>
+    </radialGradient>
+    <path id="tree" d="M-5 0l2-39-17-23 17 15-2-23 6 13 14-16L3-48v12l16-17L3-29 7 0Z"/>
+    <path id="crown" d="M-40-30q-23-23 0-45-2-16 11-19 6-28 31-19 19-9 30 20 19 0 13 24 23 21-1 33-2 19-29 12-21 8-33-4-12 5-22-2Z"/>
+    <path id="tuft" d="M0 0q-20 1-29-18 16 2 23 12-10-20-5-31Q0-25 2-12 9-31 21-33 14-15 6-6q15-11 23-9Q21-2 0 0Z"/>
+    <g id="sash">
+      <path fill="#763f2b" d="M-24-24h48v47h-48z"/>
+      <path fill="url(#glass)" stroke="#24232a" stroke-width="4" d="M-20-20h40v40h-40z"/>
+      <path fill="none" stroke="#47252a" stroke-width="3" d="M0-21v42M-20-3h40"/>
+      <path fill="#164d48" d="M-26 20h52v6h-52z"/>
+      <path fill="#ffdb81" d="M-26 20h52v2h-52z"/>
+    </g>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h360v240H0z"/>
+  <circle fill="#fff5c3" cx="116" cy="46" r="26"/>
+  <path fill="#fff1c5" d="M0 59l40-2q17-15 33-8l16 4 8 5 34 2-57 3-74 1zM248 60l21-3q13-12 24-9 16-23 48-11l19-6v30zM114 27l31-3 39 2-40 3Z"/>
+  <path fill="#295359" d="M145 32q6-2 11 2 5-6 14-4l-8 3-6 5zM126 10l7 1q4-5 11-4l-10 8z"/>
+  <path fill="#7dac89" d="M0 109l50-28 57 19 79 21 70-29 36-8 68-21v126H0Z"/>
+  <path fill="#438876" d="M0 88l65 17 34 25 87 9 87-20 35-22 52 7v85H0Z"/>
+  <path fill="#216256" d="M0 105q47-10 87 31 10-4 25 12l112-7q45-28 59-22 18-26 77-24v102H0Z"/>
+  <path fill="url(#lawn)" d="M0 185q156-31 360-8v63H0Z"/>
+  <g fill="#44835e">
+    <use href="#crown" transform="translate(50 165) scale(.88 1.07)"/>
+    <use href="#crown" transform="translate(331 152) scale(1.35 1.12)"/>
+  </g>
+  <g fill="#123a40">
+    <use href="#tree" transform="translate(53 184) scale(1.27 1.51)"/>
+    <use href="#tree" transform="translate(317 185) scale(-1.28 1.75)"/>
+  </g>
+  <path fill="#114b42" d="M0 126q23-7 41 17 29-8 40 14 18-24 44-10l18 38-143 16zm360 1q-21-1-39 22-31-17-48 9-27-10-34 20l121 13Z"/>
+  <path fill="#236451" d="M45 185l91-6 164 5-27 5 60 4-63 7-119 3-77-5 73-8z"/>
+  <path fill="#ffcf73" d="M163 188h34l58 52H98Z"/>
+  <path fill="#e19546" d="M156 199h48l6 5-64-1zm-28 16 46-3 44 3 6 4-88 1zm25 14 87-2 15 13H112Z"/>
+  <path fill="#ffe5a0" d="M165 191h30l11 13-6-1 18 9-78-2 20-9-7-1zM132 217l82 1-42 5-59 4z"/>
+  <!-- A chimney, tiled gable and two rooms -->
+  <path fill="#fff9dc" opacity=".86" d="M228 48c-11-19 30-14 16-25q-14-10 13-19c-18 14 4 12 0 24-3 8-28 6-24 20Z"/>
+  <path fill="#ac4932" stroke="#29333a" stroke-width="4" d="M220 94V51h23v34Z"/>
+  <path fill="#47262c" d="M215 47h32v8h-32zm18 9h8v34h-8Z"/>
+  <path fill="#f5a44d" d="M216 47h31v3h-31Z"/>
+  <path fill="#17383b" d="M99 99h162v94H99z"/>
+  <path fill="#efae5d" d="M104 103h152v84H104Z"/>
+  <path fill="#be6340" d="M104 103h152v80l-7-9v-61H104Z"/>
+  <path fill="url(#roof)" stroke="#272632" stroke-width="5" stroke-linejoin="round" d="M84 105l96-70 96 70Z"/>
+  <path stroke="#7f3430" stroke-width="3" d="M146 65h69m-86 13h102m-120 14h139M159 65V55m15 23V66m25 12V66m-57 25V79m68 11V79m20 22v-9m-80 9v-9"/>
+  <path fill="#542631" d="M82 102h196v7H82z"/>
+  <path stroke="#ffd381" stroke-width="4" fill="none" d="M84 101l96-70 96 70M87 103h186"/>
+  <circle cx="180" cy="80" r="14" fill="#ffcd74"/>
+  <circle cx="180" cy="80" r="10" fill="#1d4142"/>
+  <path stroke="#ffcf6d" stroke-width="2" d="M180 70v20m-10-10h20"/>
+  <circle cx="180" cy="166" r="63" fill="url(#light)"/>
+  <use href="#sash" x="133" y="139"/>
+  <use href="#sash" x="227" y="139"/>
+  <!-- A robot at the left window -->
+  <g fill="#192a34">
+    <path d="M132 142l-6-12h3l7 12z"/><circle cx="127" cy="130" r="3.6"/>
+    <rect x="120" y="140" width="27" height="20" rx="6"/>
+    <path d="M117 146h32v9h-32Z"/>
+  </g>
+  <g fill="#fff188"><circle cx="128" cy="150" r="2.8"/><circle cx="139" cy="150" r="2.8"/></g>
+  <path fill="#36242a" d="M158 191v-40a22 22 0 0 1 44 0v40Z"/>
+  <path fill="url(#glass)" d="M163 191v-40a17 17 0 0 1 34 0v40Z"/>
+  <path fill="#fff7b0" d="M163 191v-40q1-17 17-17l7 57z"/>
+  <path fill="#237065" stroke="#183b3b" stroke-width="2" d="M186 137q11 5 11 15v39l-11-5z"/>
+  <circle cx="189" cy="167" r="2" fill="#ffe281"/>
+  <path fill="#743b2c" d="M153 192h54v6h-54z"/>
+  <path fill="#ffd489" d="M157 190h46l4 4h-54z"/>
+  <!-- The garden at the gate -->
+  <path fill="#15604b" d="M0 164l52 7q13-25 36-8 22-16 30 7 30-11 32 23l-108 7 48 7-90 16zm360 1-20-4q-33-14-51 11-13-21-36-10-16-4-22 9-17-6-20 21l149 20Z"/>
+  <g fill="#0d473c">
+    <use href="#tuft" transform="translate(122 194) scale(.8)"/>
+    <use href="#tuft" transform="translate(240 196) scale(.9)"/>
+    <use href="#tuft" transform="translate(75 210) rotate(-20)"/>
+    <use href="#tuft" transform="translate(284 209) rotate(23)"/>
+    <path d="M0 180q75 8 139 36l-34-1 47 25H0Zm360-4q-42 3-124 36l26-1-59 29h157Z"/>
+  </g>
+  <g fill="#092f32">
+    <path d="M0 183l86 39-9-14 39 26 25 6H0Zm360-8-73 42 5-17-34 28-26 12h128Z"/>
+    <use href="#tuft" transform="translate(63 240) scale(1.5)"/>
+    <use href="#tuft" transform="translate(304 240) scale(1.55)"/>
+    <use href="#crown" transform="translate(0 97) scale(1.49 1.43)"/>
+    <use href="#crown" transform="translate(350 77) scale(1.6 1.3)"/>
+  </g>
+  <path stroke="#ffad49" stroke-width="6" stroke-linecap="round" d="M91 175h.1m30 2h.1m-15 37h.1m-44-16h.1m13 21h.1m6-11h.1m166-29h.1m13-9h.1m32 34h.1m-25 12h.1m42-29h.1"/>
+  <path stroke="#ffe788" stroke-width="4" stroke-linecap="round" d="M80 183h.1M102 169h.1m30 13h.1m-14 38h.1m-28-7h.1m-33-4h.1m179-27h.1m16 24h.1m12-20h.1m16 20h.1m-33 13h.1m53-27h.1"/>
+  <path fill="white" filter="url(#grain)" opacity=".33" style="mix-blend-mode:soft-light" d="M0 0h360v240H0z"/>
+</svg>

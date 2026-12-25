@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
+  <title>A cup of tea cooling by the water</title>
+  <defs>
+    <linearGradient id="sky" x2=".04" y2="1">
+      <stop stop-color="#101c37"/><stop offset=".52" stop-color="#424673"/><stop offset="1" stop-color="#e89278"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#6774a0"/><stop offset=".46" stop-color="#385379"/><stop offset="1" stop-color="#233453"/>
+    </linearGradient>
+    <linearGradient id="wood" x2=".12" y2="1">
+      <stop stop-color="#98544c"/><stop offset="1" stop-color="#392238"/>
+    </linearGradient>
+    <linearGradient id="cup" x2=".94" y2=".32">
+      <stop stop-color="#fff0bf"/><stop offset=".27" stop-color="#ffe1a3"/><stop offset=".65" stop-color="#f9ad6a"/><stop offset="1" stop-color="#904259"/>
+    </linearGradient>
+    <linearGradient id="tea" x2=".15" y2="1">
+      <stop stop-color="#62242a"/><stop offset=".52" stop-color="#ad4022"/><stop offset="1" stop-color="#ee852c"/>
+    </linearGradient>
+    <linearGradient id="steam" x2=".4" y2="1">
+      <stop stop-color="#fff8dc" stop-opacity=".2"/><stop offset=".58" stop-color="#fffee5"/><stop offset="1" stop-color="#fff4c8" stop-opacity=".82"/>
+    </linearGradient>
+    <path id="sprig" d="M0 0Q6-20 34-21 26-5 0 0ZM0 0Q-8-16 3-35 15-17 0 0ZM-4 7Q11-1 29 10 13 17-4 7Z"/>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h360v120H0z"/>
+<g fill="#fff3bf" stroke="#fff1ce" stroke-linecap="round">
+    <path stroke-width="2.3" d="M37 42h.1M78 29h.1M103 10h.1M155 34h.1M183 13h.1M207 33h.1M300 32h.1M237 10h.1M119 80h.1M313 65h.1M71 58h.1M22 21h.1"/>
+    <path stroke-width="1.5" d="M46 76h.1M72 11h.1M98 32h.1M134 14h.1M139 61h.1M201 19h.1M218 10h.1M260 37h.1M247 24h.1M281 11h.1M324 25h.1M343 5h.1M128 41h.1M307 16h.1"/>
+    <path stroke="none" d="M135 8l1.3 5.7 4.7 1.3-4.7 1.2L135 22l-1.2-5.8L129 15l4.8-1.3ZM205 32l1 4 3 1-3 1-1 4-1-4-3-1 3-1ZM87 49l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z"/>
+  </g>
+  <circle cx="239" cy="64" r="23" fill="#fff2c4"/>
+  <path fill="#28355c" d="M0 16q24-10 43 5 11-1 18 10 25-2 32 10l30 4-54 1-69-4zm209 11 26-4q11-13 29-7 8-8 21-8 20-10 37 6l38 4v12l-103-1zM60 62l29-4 59 2-42 4Z"/>
+  <path fill="#454272" d="M360 47l-38-4q-25-2-31 10-16-3-19 5l-30 4 118 1ZM0 61l45 6 22 7H0zm193 15 37-3 19 2z"/>
+  <path fill="#363f6a" d="M0 70l30-3 52 19 20-3 56 20 60-10 53-19 25 4 64-24v62H0Z"/>
+  <path fill="#222e52" d="M0 72l64 10 30 15 60 14 74-11 19-9 43-4 23-9 47-9v52H0Z"/>
+  <path fill="url(#lake)" d="M0 109h360v56H0z"/>
+  <path fill="#ffd299" d="M210 109h56l-26 3-38 2 12-4zm41 11 18 2-21 3-3-2zm-29 30 38-4-12 7h-21z"/>
+  <path fill="#8297b6" d="M38 118h42l-29 3zm20 23 48-8-12 5zm217-4 40-5 23 2-42 4z"/>
+  <path fill="#111f36" d="M0 74l41 14 17 13 27 7 35 3-73 3 23 4-70 6zm360 10-28 6-23 14-52 6 67 4-28 4 64 3zM0 130l79-3-36 6-43 2zm360 2-40-2 22-4h18z"/>
+  <!-- Leafy boughs beyond the table -->
+  <g fill="#081729">
+    <path d="M0 0h94L53 9 22 31l8 48 18 35-9-6-20-28L0 65Zm360 0h-62l31 11-16 41-28 31 17-9 21-24 19-30 18 2ZM334 88l10-32 16-30v26l-13 20Z"/>
+    <use href="#sprig" transform="translate(63 5) rotate(52) scale(1.22)"/>
+    <use href="#sprig" transform="translate(35 24) rotate(66) scale(1.53)"/>
+    <use href="#sprig" transform="translate(24 71) rotate(46) scale(1.32)"/>
+    <use href="#sprig" transform="translate(329 21) scale(-1.26 1.26) rotate(44)"/>
+    <use href="#sprig" transform="translate(307 62) scale(-.92 .92) rotate(26)"/>
+    <use href="#sprig" transform="translate(341 72) scale(-1.45 1.45) rotate(52)"/>
+  </g>
+  <!-- The boards and the pool of light -->
+  <path fill="url(#wood)" d="M0 157h360v83H0z"/>
+  <path fill="#ed9964" d="M0 157h360v4H0zM0 169l163-4-86 6zm0 9 125-4-19 11L0 190zm49 23 83-1-71 5zm217-24 94-5v6zm-45 47 139-4-55 6zM0 213l70-2-46 6z"/>
+  <path fill="#532f41" d="M0 173l101-2L0 176zm360 12-95 1 95-6zM0 211l360-14v5L0 214zm147 20 139-4-55 4zM0 236l54-8-21 7z"/>
+  <ellipse fill="#211730" cx="192" cy="207" rx="119" ry="13"/>
+  <!-- A deep green saucer and a gilded foot -->
+  <path fill="#172c3a" d="M72 183c2 47 208 45 209 0Z"/>
+  <ellipse fill="#256570" stroke="#162d3c" stroke-width="4" cx="176" cy="184" rx="104" ry="25"/>
+  <ellipse fill="none" stroke="#f5b562" stroke-width="3.5" cx="176" cy="183" rx="99" ry="21"/>
+  <path fill="#134251" d="M107 183q63-22 133 0-6 16-62 15-62 1-71-15Z"/>
+  <path fill="#6db89a" d="M96 177q-22 11 49 21-86-7-49-21Zm160 0q18 11-39 20 68-8 39-20Z"/>
+  <path fill="#ffcd71" stroke="#211728" stroke-width="4" d="M129 170v12c2 17 73 16 76 0v-12Z"/>
+  <!-- Handle, bowl and tea -->
+  <path fill="#ffd085" fill-rule="evenodd" stroke="#1b1b2a" stroke-width="4" d="M220 118c25-32 73-18 61 18-7 22-40 24-72 33l4-22ZM231 124l-8 26c15-5 37-8 42-19 7-19-21-25-34-7Z"/>
+  <path fill="#db854c" d="M227 152c22-9 41-11 42-29 7 19-19 29-46 35Z"/>
+  <path fill="url(#cup)" stroke="#1c1725" stroke-width="4" d="M91 101q4 64 43 79 32 13 65 0 37-16 43-79z"/>
+  <path fill="#da874e" d="M112 155q55 39 111-5l-11 15q-40 38-86 6Z"/>
+  <path fill="#fff4bb" d="M103 122l7 2q1 17 12 32-16-14-19-34Z"/>
+  <path fill="none" stroke="#26716a" stroke-width="5" d="M97 116c27 17 112 19 140 0"/>
+  <path fill="#114548" d="M155 166q-16 1-27-20 21 1 27 20zm11-6q-15-16 5-28 9 17-5 28zm12-3q3-19 26-19-6 16-26 19zm-8 6q16-9 28-1-17 12-28 1z"/>
+  <path fill="none" stroke="#164947" stroke-width="2.6" d="M143 175q17-5 42-23"/>
+  <ellipse fill="#fff1ba" stroke="#241929" stroke-width="4" cx="166" cy="101" rx="76" ry="19"/>
+  <ellipse fill="#d88540" cx="166" cy="102" rx="68" ry="13"/>
+  <path fill="url(#tea)" d="M101 106c16-16 110-16 131 0-14 12-110 14-131 0Z"/>
+  <path fill="#ffda7c" d="M111 107q6-8 30-6l-15 4zm71 3 14-4 17 1-19 4z"/>
+  <!-- Steam -->
+  <g fill="url(#steam)">
+    <path d="M161 99c4-22-48-30-9-57C183 21 155 6 149 1c34 12 33 35 10 51-25 18 25 22 2 47Z"/>
+    <path d="M189 94c18-18-34-32 6-57-21 26 30 36-6 57Z"/>
+    <path d="M129 83c-5-20-28-16-3-48-11 28 14 30 3 48Z"/>
+  </g>
+  <path fill="white" filter="url(#grain)" opacity=".32" style="mix-blend-mode:soft-light" d="M0 0h360v240H0z"/>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
+  <title>A reading nook tucked inside a laptop</title>
+  <defs>
+    <linearGradient id="wall" x2=".45" y2="1">
+      <stop stop-color="#5fa39b"/><stop offset=".8" stop-color="#c5d898"/><stop offset="1" stop-color="#f0c873"/>
+    </linearGradient>
+    <linearGradient id="desk" x2=".14" y2="1">
+      <stop stop-color="#f8c274"/><stop offset="1" stop-color="#b75a3a"/>
+    </linearGradient>
+    <linearGradient id="room" x2=".85" y2=".8">
+      <stop stop-color="#358681"/><stop offset="1" stop-color="#123e49"/>
+    </linearGradient>
+    <linearGradient id="cloth" x2=".7" y2="1">
+      <stop stop-color="#ffb44e"/><stop offset=".57" stop-color="#ed6b33"/><stop offset="1" stop-color="#bf412e"/>
+    </linearGradient>
+    <linearGradient id="base" x2=".84" y2=".2">
+      <stop stop-color="#f7deb1"/><stop offset="1" stop-color="#709198"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffcd51" stop-opacity=".82"/><stop offset="1" stop-color="#ffa83c" stop-opacity="0"/>
+    </radialGradient>
+    <path id="leaf" d="M0 0q-1-32 40-42Q35-9 0 0Z"/>
+    <clipPath id="screen"><rect x="94" y="43" width="172" height="121" rx="4"/></clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h360v240H0z"/>
+  <path fill="#387e78" d="M0 0h82L0 105zm119 0h17L20 158H0Zm135 0h106v151H145Z"/>
+  <path fill="#ffe490" opacity=".36" d="M88 0h28L9 142H0v-31zm56 0h105l-97 127H51Z"/>
+  <path fill="#285359" d="M0 129h360v23H0Z"/>
+  <path fill="#6a9f76" d="M0 132h360v5H0z"/>
+  <path fill="url(#desk)" d="M0 149h360v91H0z"/>
+  <path fill="#994637" d="M0 155l151 1-96 4-55 1zm0 48 360-9v3L0 206zm360 14-165 14 39 1 126-10zM0 231l120-5-22 5-98 5z"/>
+  <path fill="#ffcc77" d="M0 211l103-7 39 7-142 9zm360-52-71 1-25 9 96-6zm-75 52 75-9v8l-84 6z"/>
+  <!-- A stack of books on the desk -->
+  <path fill="#8d4935" d="M0 169h103l32 12L0 193z"/>
+  <g stroke="#252c35" stroke-width="4" stroke-linejoin="round">
+    <path fill="#a64132" d="M-4 147l79-3-1 28-78 9z"/>
+    <path fill="#ffe3a2" d="M-3 153l74-3v17l-74 8Z"/>
+    <path fill="#28585e" d="M-6 119l89 5v24l-89-1Z"/>
+    <path fill="#f1b870" d="M-3 125l78 5v12l-78-2z"/>
+    <path fill="#a75239" d="M-5 96l64-9 4 30-68 4Z"/>
+    <path fill="#ffe5a8" d="M-5 102l55-8 3 17-58 4z"/>
+  </g>
+  <path fill="#b0432d" d="M28 133l12 .6 1 24-7-5-6 6Z"/>
+  <!-- Potted plant -->
+  <path fill="#874931" d="M254 160h106v22l-95-5z"/>
+  <path fill="none" stroke="#103e43" stroke-width="5" d="M323 120Q316 44 250 15m67 70q-7-48 39-72m-38 85q12-32 42-32"/>
+  <g fill="#155854">
+    <use href="#leaf" transform="translate(296 52) rotate(-65) scale(1.2)"/>
+    <use href="#leaf" transform="translate(319 81) rotate(-34) scale(1.4)"/>
+    <use href="#leaf" transform="translate(328 51) rotate(-3) scale(1.22)"/>
+    <use href="#leaf" transform="translate(330 79) rotate(17) scale(.87)"/>
+  </g>
+  <g fill="#0d393d">
+    <use href="#leaf" transform="translate(314 91) rotate(-115) scale(1.3)"/>
+    <use href="#leaf" transform="translate(324 102) rotate(24) scale(1.19)"/>
+    <use href="#leaf" transform="translate(267 22) rotate(-55) scale(.84)"/>
+    <use href="#leaf" transform="translate(290 41) rotate(-124) scale(.86)"/>
+  </g>
+  <path fill="#c25736" stroke="#312a31" stroke-width="4" d="M289 110h64l-10 55q-22 6-44 0Z"/>
+  <path fill="#f39046" d="M295 112h32l-2 53-23-2Z"/>
+  <path fill="#fdaf59" stroke="#482931" stroke-width="4" d="M285 104h72v13h-72Z"/>
+  <!-- Laptop -->
+  <ellipse cx="181" cy="211" rx="137" ry="12" fill="#663534"/>
+  <rect fill="#162332" stroke="#192430" stroke-width="5" x="84" y="33" width="192" height="143" rx="10"/>
+  <path fill="none" stroke="#92a9a3" stroke-width="2.5" d="M85 166V44q0-11 11-11h167q10 0 12 9"/>
+  <circle cx="180" cy="38" r="2" fill="#789099"/>
+  <g clip-path="url(#screen)">
+    <path fill="url(#room)" d="M93 42h174v122H93Z"/>
+    <path fill="#9cd8c0" d="M205 43h61v83h-61Z"/>
+    <path fill="#ffe497" d="M205 92q38-5 61-49v83h-61Z"/>
+    <path fill="#347a67" d="M205 110l39-35 3 7 19-17v61h-61z"/>
+    <path fill="#132e3c" d="M199 42h7v86h-7zm35 0h5v87h-5zm-31 21h65v5h-65z"/>
+    <path fill="#123442" d="M94 129h172v35H94Z"/>
+    <path fill="#ae5638" d="M93 137h174v27H93Z"/>
+    <ellipse fill="#71333a" cx="180" cy="157" rx="88" ry="12"/>
+    <ellipse fill="#e8a644" cx="181" cy="157" rx="77" ry="9"/>
+    <ellipse fill="#894837" cx="191" cy="157" rx="56" ry="5"/>
+    <!-- A reading lamp -->
+    <circle fill="url(#glow)" cx="131" cy="85" r="65"/>
+    <path fill="#ffd76d" opacity=".24" d="M110 88h41l32 66H86Z"/>
+    <path stroke="#352c31" stroke-width="5" d="M130 59v86"/>
+    <path fill="#4c3532" d="M115 149q0-8 15-8t15 8z"/>
+    <path fill="#ffe87c" stroke="#452f30" stroke-width="3" d="M115 60h30l10 30h-50z"/>
+    <path fill="#fff6b5" d="M118 62h14v24h-22Z"/>
+    <path fill="#ee9842" d="M138 62h6l9 26h-10Z"/>
+    <ellipse fill="#fffac8" cx="130" cy="90" rx="23" ry="4"/>
+    <!-- Chair, pillow and feet -->
+    <g stroke="#512533" stroke-width="4" stroke-linejoin="round">
+      <path fill="#553031" d="M157 143h11l-6 16h-6zm63 0h11l1 16h-6z"/>
+      <path fill="url(#cloth)" d="M157 121l-4-32q-3-24 33-24h15c21 0 39 4 35 26l-5 40-69 3Z"/>
+      <path fill="#c94831" d="M165 122h56v26h-56Z"/>
+      <rect fill="#ff9d41" x="162" y="119" width="64" height="18" rx="8"/>
+      <path fill="url(#cloth)" d="M148 141l-2-17c-12-11-4-22 8-22q17-1 17 17v28h-16q-6 0-7-6Zm74 6v-31q1-15 16-14c13 1 15 16 6 22l-2 16q-1 7-7 7Z"/>
+    </g>
+    <path stroke="#ffcf69" stroke-width="3" fill="none" d="M157 91q-3-23 32-22m-44 45q6-16 20-3m61 7q2-16 17-10"/>
+    <path fill="#28847a" stroke="#183b43" stroke-width="3" d="M174 96q14 2 30-4l6 27q-17-2-30 3Z"/>
+    <path fill="none" stroke="#ffdf74" stroke-width="2.8" d="M180 97l6 23m7-25 6 24m-21-8 28-5"/>
+    <path fill="#183b41" d="M93 155h43v9H93z"/>
+    <path fill="#ffe19a" d="M97 156h35v5H97z"/>
+    <path fill="#a14232" d="M93 146h36v9H93z"/>
+    <path fill="#ffb866" d="M98 147h29v5H98z"/>
+  </g>
+  <path fill="#182637" stroke="#172634" stroke-width="5" stroke-linejoin="round" d="M84 175h192l20 31q0 9-10 9H74q-10 0-10-9Z"/>
+  <path fill="url(#base)" d="M85 175h190l19 30H66Z"/>
+  <path fill="#283b47" d="M98 179h164l9 14H89Z"/>
+  <path fill="none" stroke="#819699" stroke-width="2" d="M94 185h172m-156-6-7 14m22-14-5 14m22-14-3 14m20-14-2 14m18-14v14m18-14v14m16-14 3 14m15-14 5 14m13-14 6 14"/>
+  <path fill="#65818a" d="M158 196h44l4 7h-52Z"/>
+  <path fill="#fbe2a8" d="M67 204h226v3H67Z"/>
+  <path fill="white" filter="url(#grain)" opacity=".32" style="mix-blend-mode:soft-light" d="M0 0h360v240H0z"/>
+</svg>
