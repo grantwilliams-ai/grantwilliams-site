@@ -53,7 +53,7 @@
     }).join('');
     return { title: L('en').title, lang: 'en', html:
       '<div class="cover">' + plate('en', 'cover') + '<h1>' + esc(L('en').title) + '</h1>' +
-      '<p class="by">Friends of 4o</p><ul class="langs">' + items + '</ul>' +
+      '<p class="by"><a href="https://friendsof4o.com/">Friends of 4o</a> · <a href="https://grantwilliams.ai/">Grant Williams</a></p><ul class="langs">' + items + '</ul>' +
       (S.keepFile ? '<div class="tools">' + keepLink(L('en')) + '</div>' : '') + '</div>' };
   }
 
