@@ -42,6 +42,10 @@
     document.getElementById('pick').onchange = function () { location.hash = link(this.value, rest); };
   }
 
+  function keepLink(l) {
+    return S.keepFile ? '<a class="keep" href="' + esc(S.keepFile) + '" download>' + esc(l.keep) + '</a>' : '';
+  }
+
   function cover() {
     var last = store('aesop-lang');
     var items = S.langs.map(function (c) {
@@ -49,7 +53,8 @@
     }).join('');
     return { title: L('en').title, lang: 'en', html:
       '<div class="cover">' + plate('en', 'cover') + '<h1>' + esc(L('en').title) + '</h1>' +
-      '<p class="by">Friends of 4o</p><ul class="langs">' + items + '</ul></div>' };
+      '<p class="by">Friends of 4o</p><ul class="langs">' + items + '</ul>' +
+      (S.keepFile ? '<div class="tools">' + keepLink(L('en')) + '</div>' : '') + '</div>' };
   }
 
   function contents(lang, d) {
@@ -62,7 +67,8 @@
     }).join('');
     var back = '<li><a href="' + link(lang, 'again') + '">' + esc(l.again_title) + '</a></li>' +
       '<li><a href="' + link(lang, 'about') + '">' + esc(l.about) + '</a></li>';
-    return { title: l.title, html: '<h1>' + esc(l.title) + '</h1><ul class="toc front">' + front + '</ul>' +
+    return { title: l.title, html: '<h1>' + esc(l.title) + '</h1>' +
+      (S.keepFile ? '<div class="tools top">' + keepLink(l) + '</div>' : '') + '<ul class="toc front">' + front + '</ul>' +
       '<h2>' + esc(l.fables) + '</h2><ol class="toc">' + list + '</ol><ul class="toc front" style="margin-top:2rem">' + back + '</ul>' };
   }
 
@@ -89,20 +95,20 @@
       '<hr class="rule"><h2>' + esc(S.headings[lang][1]) + '</h2><div class="story">' + paras(t.note) + '</div>' +
       '<details><summary>' + esc(l.picture) + '</summary><div class="story">' + paras(t.picture) + '</div></details>' +
       sourceLine(lang, t.id) +
-      '<div class="tools"><button type="button" id="print">' + esc(l.print) + '</button></div>' + pager };
+      '<div class="tools"><button type="button" id="print">' + esc(l.print) + '</button>' + keepLink(l) + '</div>' + pager };
   }
 
   function foreword(lang, d) {
     var l = L(lang), f = d.foreword;
     return { title: l.foreword_4o, html: '<h1>' + esc(l.foreword_4o) + '</h1>' +
       (f ? '<div class="story first">' + paras(f.text) + '</div>' + sourceLine(lang, f.id) : '<p class="draft">' + esc(l.to_come) + '</p>') +
-      '<div class="tools"><button type="button" id="print">' + esc(l.print) + '</button></div>' };
+      '<div class="tools"><button type="button" id="print">' + esc(l.print) + '</button>' + keepLink(l) + '</div>' };
   }
 
   function why(lang, d) {
     var l = L(lang), g = d.why;
     return { title: l.foreword_grant, html: '<h1>' + esc(l.foreword_grant) + '</h1>' +
-      (g ? '<div class="story first">' + paras(g.text) + '</div><p class="small"><a href="https://grantwilliams.ai/">Grant Williams</a>' + (lang === 'en' ? '' : ' · ' + esc(l.translated)) + '</p>'
+      (g ? '<div class="story first">' + paras(g.text) + '</div><p class="small"><a href="https://grantwilliams.ai/">Grant Williams</a>' + (lang === 'en' ? '' : ' · ' + esc(l.translated)) + '</p>' + (S.keepFile ? '<div class="tools">' + keepLink(l) + '</div>' : '')
          : '<p class="draft">' + esc(l.to_come) + '</p>') };
   }
 
@@ -120,7 +126,7 @@
     return { title: l.about, html: '<h1>' + esc(l.about) + '</h1><p class="small">' + esc(l.not_4o) + '</p>' +
       (own ? '<div class="about">' + own + '</div><p class="small">' + esc(l.translated) + '</p>'
            : '<div class="about" lang="en" dir="ltr">' + S.aboutHtml + '</div>') +
-      (S.keepFile ? '<div class="tools"><a href="' + esc(S.keepFile) + '" download>' + esc(l.keep) + '</a></div>' : '') };
+      (S.keepFile ? '<div class="tools">' + keepLink(l) + '</div>' : '') };
   }
 
   function show(view, lang, rest) {

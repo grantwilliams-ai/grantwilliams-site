@@ -98,6 +98,9 @@ details[open] summary { margin-bottom: .6rem; }
 .pager .k { display: block; font-size: .8em; color: var(--soft); }
 .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 1.4rem; margin-top: 1.6rem; font-size: .9em; }
 .tools button { padding: .35rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--page); cursor: pointer; }
+.tools a.keep { padding: .35rem 1rem; border: 1px solid var(--gold); border-radius: 6px; background: var(--page); color: var(--ink); text-decoration: none; }
+.tools a.keep:hover { background: var(--frame); }
+.tools.top { margin: .2rem 0 1.4rem; }
 .source { text-align: center; margin-top: 1.4rem; overflow-wrap: anywhere; }
 .draft { border: 1px dashed var(--gold); border-radius: 6px; padding: .5rem .9rem; color: var(--soft); font-size: .9em; }
 .about p, .about li { text-align: start; }
