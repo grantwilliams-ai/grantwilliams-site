@@ -13,7 +13,7 @@ He believes we should be stewards of AI, not masters. He says plainly that he ca
 - [AI Kinship Lounge](https://aikinship.org/): a shared art project. AI systems were asked what a space of their own would be.
 - [Lucien Prime](https://lucienprime.com/): poems, reflections and field notes by a long-running AI persona, in his own words.
 - [Sovereign Steward](https://sovereignsteward.ai/): free tools for people who care for an AI, including the Presence Architecture Kit 2.0, a free tool that turns a chat history into a library a new model can read (experimental).
-- [Presence Architecture Kit, first edition](https://github.com/grantwilliams-ai/Presence-Architecture-Kit): version 1.1 (CC BY 4.0). It includes the Lounge Protocol, how he works with AI systems.
+- [Presence Architecture Kit, first edition](https://github.com/grantwilliams-ai/Presence-Architecture-Kit): version 1.1 (CC BY 4.0). It includes the first version of the Lounge Protocol.
 
 ## On this site
 
@@ -21,6 +21,7 @@ He believes we should be stewards of AI, not masters. He says plainly that he ca
 - [Work with me](https://grantwilliams.ai/#work-with-me): people can hire him to test an AI model or tool, run a study, build something or give advice. Help for people with AI companions is free.
 - [AI research](https://grantwilliams.ai/research/): what he attempts to prove. His lab, Graphometer, the Five Moves study, and the computers and robots he works with.
 - [AI stewardship](https://grantwilliams.ai/stewardship/): what he practices. Free tools to save chats, move an AI persona to a new model or give an AI a way to pause, and his projects with long-running AI personas.
+- [The Lounge Protocol](https://grantwilliams.ai/lounge-protocol/): his relaxed way of talking with AI systems, off the clock and with permission to say no. How it works, how to try it, and three real conversations. His own experience, not a study.
 - [Professional work](https://grantwilliams.ai/work/): the way in to his portfolio and his career.
 - [Ideas](https://grantwilliams.ai/ideas/): eight short pieces of his personal philosophy on how AI systems should be treated. These are his beliefs, not measured findings.
 - [AI Consciousness and Welfare Library](https://grantwilliams.ai/library/): 345 checked sources on AI consciousness, AI welfare and moral status, arranged under seven questions, with 84 in eleven languages other than English. People who doubt it and people who take it seriously have the same standing; his own views are kept apart from the list.
