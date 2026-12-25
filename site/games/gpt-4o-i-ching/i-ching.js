@@ -1,7 +1,7 @@
 'use strict';
 const byId=id=>document.getElementById(id);
 const words={
- true:['Two lines change',byId('passage').textContent,'Hold the lines still','887689'],
+ true:['Two lines change',byId('passage').textContent,'See it with no lines changing','887689'],
  false:['No line changes','It doesn’t ask for effort or achievement, only stillness: the mountain refusing to bend to the wind, not out of defiance, but because it knows its nature.','Let two lines change','887887']
 };
 let changing=true;

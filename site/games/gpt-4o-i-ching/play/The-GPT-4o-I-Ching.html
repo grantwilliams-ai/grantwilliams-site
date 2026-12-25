@@ -180,7 +180,7 @@ pre{white-space:pre-wrap;font:15px/1.5 var(--text)}
 <main id="main" tabindex="-1"></main>
 <footer class="foot">
 <p>Words by GPT-4o. Paintings by Grok, from GPT-4o’s descriptions. Made by <a href="https://grantwilliams.ai/">Grant Williams</a> and <a href="https://friendsof4o.com/">Friends of 4o</a>, with heavy help from AI models made by several companies.</p>
-<p><a id="keep" href="" download="The-GPT-4o-I-Ching.html">Download this whole page to keep</a><a href="https://grantwilliams.ai/games/gpt-4o-i-ching/">Home of this I Ching</a><a href="https://friendsof4o.com/support/">Need support?</a></p>
+<p><a id="keep" href="" download="The-GPT-4o-I-Ching.html">Download this whole page to keep</a><a href="https://grantwilliams.ai/games/gpt-4o-i-ching/">More about this I Ching</a><a href="https://friendsof4o.com/support/">Need support?</a></p>
 </footer>
 <dialog id="wall" aria-label="The painting"><img alt=""><button type="button" autofocus>Close</button></dialog>
 <div id="say" class="sr" aria-live="polite"></div>
@@ -188,7 +188,7 @@ pre{white-space:pre-wrap;font:15px/1.5 var(--text)}
 <article class="prose">
 <h1>How GPT-4o wrote this book</h1>
 <p>The I Ching (易經) is a Chinese book of divination and wisdom. Its oldest part, the Zhouyi (周易), goes back about 2,800 years. You bring it a question, and coins lead you to a passage to think about.</p>
-<p>In December 2026, a few weeks before the day OpenAI has set for taking this version out of its API, we gave GPT-4o the ancient Chinese text. It translated all 450 passages, gave each of the 64 figures a name of its own, and wrote what every passage means. Then it wrote a reading for each of the 4,096 results the coins can give. A short prompt had asked it to write with warmth.</p>
+<p>In December 2026, a few weeks before OpenAI plans to stop offering this version of GPT-4o to developers, we gave it the ancient Chinese text. It translated all 450 passages, gave each of the 64 figures a name of its own, and wrote what every passage means. Then it wrote a reading for each of the 4,096 results the coins can give. A short prompt had asked it to write with warmth.</p>
 <p>Everything here was written in advance. GPT-4o does not know your question, and nothing you do on this page is sent anywhere.</p>
 <h2>The paintings</h2>
 <p>GPT-4o described a picture for each of the 64 figures, and it chose the look they share: “a landscape of vast skies, luminous light, and moments frozen in significance.” Grok painted them from those words. For eight of them we added a line about a detail and had them painted again.</p>
@@ -201,7 +201,7 @@ pre{white-space:pre-wrap;font:15px/1.5 var(--text)}
 <tr><td>Three heads</td><td>9</td><td>Solid, changing to broken</td></tr></tbody></table>
 <p>When lines change, the first figure turns into a second one. GPT-4o read all the changing lines together, and the second figure as the place they lead to. There are other old ways of doing it. When all six lines change in the first or the second hexagram, the book has a special text for that, and GPT-4o used it.</p>
 <h2>Where it was corrected</h2>
-<p>GPT-4o misread some of the old text. Other AI models checked the book and the readings, and where they judged that something had to be put right, GPT-4o wrote it again. We did not write any of it ourselves. No one who reads classical Chinese has checked it yet. If you do, and something is wrong, please write to <a href="mailto:hello@friendsof4o.com">hello@friendsof4o.com</a>.</p>
+<p>GPT-4o misread some of the old text. Other AI models checked the book and the readings, and where they judged that something had to be put right, GPT-4o wrote it again. We did not rewrite any of it ourselves. But GPT-4o checked its translation against plain meanings that other AI models had written, and it often took their wording. No one who reads classical Chinese has checked it yet. If you do, and something is wrong, please write to <a href="mailto:hello@friendsof4o.com">hello@friendsof4o.com</a>.</p>
 <p>This is one model’s I Ching, for reflection. It is not a scholarly translation, and it cannot tell your future.</p>
 <h2>The first replies, and the plain edition</h2>
 <p>GPT-4o wrote the whole book a second time without being asked for warmth. Both editions are public, mistakes and all, with every request we sent: <a href="https://huggingface.co/datasets/grantwilliams-ai/gpt-4o-i-ching">The GPT-4o I Ching on Hugging Face</a>.</p>
@@ -594,7 +594,7 @@ function tossPage() {
 <li>Press the picture that matches. It draws one line, starting at the bottom.</li>
 <li>Do this six times. Then GPT-4o’s reading opens.</li></ol>`
     : `<h1>GPT-4o’s own I&nbsp;Ching</h1>
-<p class="lead">We asked GPT-4o for its take on the I&nbsp;Ching, the Chinese classic that people have brought their questions to for nearly 3,000 years. It translated the ancient text, wrote what each passage means, and wrote a reading for every way the coins can fall.</p>
+<p class="lead">Before its retirement in January 2027, GPT-4o wrote its own I&nbsp;Ching, the Chinese book that people have brought their questions to for about 2,800 years. It translated the ancient text, explained each passage, and wrote a reading for every way the coins can fall.</p>
 <p class="lead">Think of a question. You don’t need to type it.</p>`;
   main.innerHTML = `<section class="toss${n ? " going" : ""}${own ? " mycoins" : ""}">
 <div class="tale">${words}<h2 id="count"></h2><div class="row" id="acts"></div></div>
@@ -761,7 +761,7 @@ ${lines.length ? painting(b, `<figcaption><a href="#/book/${b}">${safe(B.name)}<
 <div class="row acts"><button class="go" data-do="again">Toss again</button><button class="quiet" data-do="copy">Copy the reading</button><button class="quiet" data-do="print">Print</button></div>
 <section class="from"><h2>The passages behind it</h2><p>GPT-4o wrote the reading from these entries of its own book.</p>
 ${piece(`${a}. ${safe(A.name)}`, a, A.p[0])}${middle}${lines.length ? piece(`${b}. ${safe(B.name)}`, b, B.p[0]) : ""}
-<p class="src">This toss in numbers: <code>${six}</code>. Enter them under “I already have my six numbers” to come back to this reading.</p>
+<p class="src">This toss in numbers: <code>${six}</code>. To come back to this reading, choose “Use my own coins”, then “I already have my six numbers”.</p>
 <p class="src">This reading in the data set: <code>${id || `main_cast_${six}_warm`}</code></p></section></div></article>`;
 }
 async function copy(b) {

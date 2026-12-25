@@ -18,7 +18,7 @@ Grok made the 64 paintings from GPT-4o’s descriptions. We claim no rights in t
 
 ## The ancient text
 
-The Chinese characters are the received text of the *Zhouyi*. We claim no rights in them.
+The Chinese characters are the traditional text of the *Zhouyi*, the oldest part of the I Ching. We claim no rights in them.
 
 ## Type
 
