@@ -31,6 +31,16 @@ html:not([lang="en"]) .nav { gap: clamp(.8rem, 1.6vw, 1.7rem) }
 @media (max-width: 61rem) { html:not([lang="en"]) .nav { gap: 0 } }
 @media (max-width: 40rem) { html:not([lang="en"]) .nav { grid-template-columns: auto auto auto; justify-content: space-between; padding-inline: var(--edge) } }
 @media (min-width: 61.01rem) and (max-width: 73rem) { html:not([lang="en"]) .nav { gap: 1.15vw } }
+/* Spanish and Portuguese menus are longer: the tablet header (menu on its own row) stays up to a wider window */
+@media (min-width: 61.01rem) and (max-width: 80rem) {
+  html:is(:lang(es), :lang(pt)) .mast { background: linear-gradient(var(--paper) 4.15rem,var(--band) 4.15rem) }
+  html:is(:lang(es), :lang(pt)) .header-row { display: grid; grid-template-columns: 1fr auto; gap: 0 }
+  html:is(:lang(es), :lang(pt)) .brand { min-height: 4.15rem; width: fit-content }
+  html:is(:lang(es), :lang(pt)) .nav { grid-column: 1/-1; order: 2; border-top: 1px solid var(--hair); gap: 0; justify-content: space-between }
+  html:is(:lang(es), :lang(pt)) .nav a { padding: .75rem .35rem; text-align: center }
+}
+@media (max-width: 26rem) { html:is(:lang(es), :lang(pt)) :is(.mode, .contact) { font-size: .94rem; padding-inline: .5rem } }
+@media (max-width: 23rem) { html:is(:lang(es), :lang(pt)) .brand img { display: none } }
 @media (max-width: 22rem) { html:not([lang="en"]) :is(.mode, .contact) { padding-inline: .5rem } }
 .mode, .contact { white-space: nowrap }
 @media (max-width: 26rem) { html:lang(ja) :is(.mode, .contact) { font-size: .94rem; padding-inline: .55rem } }
