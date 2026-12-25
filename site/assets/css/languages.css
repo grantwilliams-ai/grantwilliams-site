@@ -45,6 +45,7 @@ html:not([lang="en"]) .nav { gap: clamp(.8rem, 1.6vw, 1.7rem) }
 .mode, .contact { white-space: nowrap }
 @media (max-width: 26rem) { html:lang(ja) :is(.mode, .contact) { font-size: .94rem; padding-inline: .55rem } }
 @media (max-width: 22rem) { html:lang(ja) .brand img { display: none } html:not([lang="en"]) .nav { padding-inline: .4rem } }
+@media (max-width: 21rem) { html:lang(es) :is(.mode, .contact) { padding-inline: .35rem } }
 /* Chinese and Japanese. The fonts are the reader's own; nothing is loaded from outside. */
 @font-face { font-family: "Chinese marks"; src: local("PingFang SC"), local("Microsoft YaHei"), local("Noto Sans SC"), local("Noto Sans CJK SC"); unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026 }
 html:lang(zh) {

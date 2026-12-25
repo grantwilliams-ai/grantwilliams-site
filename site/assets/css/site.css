@@ -316,6 +316,7 @@ address { font-style: normal; color: #dbe5e9; font-size: 1.0625rem }
   .nav { display: grid; grid-template-columns: .72fr 1fr 1.12fr }
   .nav a { padding: .6rem .1rem; min-height: 2.75rem }
 }
+@media (max-width: 22.45rem) { .brand img, html[data-theme] .mast .brand img { display: none } }
 @media (max-width: 22rem) {
   .brand { font-size: 1.05rem }
   .contact { font-size: .95rem; padding-inline: .65rem }

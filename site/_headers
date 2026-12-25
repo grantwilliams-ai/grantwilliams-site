@@ -25,6 +25,9 @@ https://:version.grantwilliams-site.pages.dev/*
   Content-Disposition: attachment; filename="cloudbuster-v3.html"
 /games/get-out-of-my-woods/download/get-out-of-my-woods
   Content-Disposition: attachment; filename="get-out-of-my-woods.html"
+/games/gpt-4o-aesops-fables/play/Aesops-Fables-as-told-by-GPT-4o
+  Content-Disposition: attachment; filename="Aesops-Fables-as-told-by-GPT-4o.html"
+  X-Robots-Tag: noindex
 /games/gpt-4o-i-ching/play/The-GPT-4o-I-Ching
   Content-Disposition: attachment; filename="The-GPT-4o-I-Ching.html"
   X-Robots-Tag: noindex

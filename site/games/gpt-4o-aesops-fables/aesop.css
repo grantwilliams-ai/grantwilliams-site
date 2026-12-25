@@ -1,0 +1,150 @@
+/* Landing page for Aesop's Fables as told by GPT-4o. Made from the I Ching landing page's styles (i-ching.css):
+   the same layout and type, with the storm greys and gold of the cover painting and the parchment of the book. */
+@font-face{font-family:Cormorant;src:url('play/fonts/cormorant.woff2') format('woff2');font-style:normal;font-weight:300 700;font-display:swap}
+/* the five language names that are not in Latin letters, from the book's own small files */
+@font-face{font-family:"Aesop Names";font-weight:400;src:url('play/fonts/aesop-names-name-ar.woff2') format('woff2');font-display:swap;unicode-range:U+627,U+628,U+629,U+631,U+639,U+644,U+64A}
+@font-face{font-family:"Aesop Names";font-weight:400;src:url('play/fonts/aesop-names-name-hi.woff2') format('woff2');font-display:swap;unicode-range:U+902,U+926,U+939,U+93F,U+940}
+@font-face{font-family:"Aesop Names";font-weight:400;src:url('play/fonts/aesop-names-name-ja.woff2') format('woff2');font-display:swap;unicode-range:U+65E5,U+672C,U+8A9E}
+@font-face{font-family:"Aesop Names";font-weight:400;src:url('play/fonts/aesop-names-name-ko.woff2') format('woff2');font-display:swap;unicode-range:U+AD6D,U+C5B4,U+D55C}
+@font-face{font-family:"Aesop Names";font-weight:400;src:url('play/fonts/aesop-names-name-zh-Hans.woff2') format('woff2');font-display:swap;unicode-range:U+4E2D,U+4F53,U+6587,U+7B80}
+:root{color-scheme:dark;--ground:#12171a;--panel:#1c2327;--paper:#f3ecdc;--text:#d3ccbc;--accent:#d8b46a;--line:#d9ccb23d;--button:#efe6d2;--on-button:#1c211e;--title:Cormorant,Georgia,serif;--sans:Inter,system-ui,sans-serif;--wide:"Space Grotesk",var(--sans);font:16px/1.55 var(--sans);color:var(--paper);background:var(--ground)}
+.leaf{color-scheme:light;--ground:#f5eedf;--panel:#fbf6ea;--paper:#2a2119;--text:#4d4136;--accent:#7a5410;--line:#cdbf9f;--button:#35503c;--on-button:#fbf6ea;color:var(--paper);background:linear-gradient(130deg,#f8f2e4,#ebe0c8)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote,figure,ul{margin:0}
+body{-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent;color:inherit;font:inherit;text-underline-offset:5px;touch-action:manipulation;cursor:pointer;transition:color .2s,background .2s,box-shadow .2s}
+button{border:0;padding:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:absolute;z-index:8;background:#12171a;padding:14px}
+a{text-decoration-color:var(--line)}
+.width{max-width:1280px;width:89%;margin:0 auto}
+header{background:#0c1012;border-bottom:1px solid var(--line)}
+nav,footer div>div{height:72px;gap:32px;display:flex;align-items:center;font:600 13px/1.3 var(--wide);letter-spacing:.12em;text-transform:uppercase}
+nav a,footer div>div a{text-decoration:none;padding:14px 0}
+nav a:not(.brand),footer div>div a:not(.brand){color:#ddd6c6}
+nav a:hover,footer div>div a:hover{color:var(--accent);text-decoration:underline}
+.brand{font-size:14px;margin-right:auto;letter-spacing:.19em}
+nav .nav-play{display:inline-flex;align-items:center;gap:8px;color:var(--accent)!important}
+a svg,button svg{flex:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;width:1.22em;vertical-align:middle}
+
+.opening{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
+.scene{position:absolute;z-index:-1;top:0;right:0;width:80%;height:100%;object-fit:cover;object-position:50% 62%;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#0005 24%,#000 52%);mask-image:linear-gradient(90deg,transparent 2%,#0005 24%,#000 52%)}
+.mast{display:grid;align-content:center;min-height:clamp(600px,49vw,760px);padding:clamp(62px,6.4vw,96px) 0}
+.kicker{display:flex;align-items:center;gap:12px;font:600 13px/1.3 var(--wide);color:var(--accent);letter-spacing:.17em;text-transform:uppercase}
+.rule{display:inline-block;flex:none;width:34px;height:2px;background:currentColor}
+.kicker a{text-decoration:none}
+.kicker a:hover{text-decoration:underline}
+h1,h2{font:500 1em/1.03 var(--title);letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(46px,5.2vw,78px);margin:22px 0 20px}
+h1 .nb{display:block}
+h2{font-size:clamp(40px,4.05vw,61px);margin:14px 0 20px}
+p{color:var(--text);line-height:1.65;font-size:clamp(16px,1.23vw,18px);text-wrap:pretty}
+.invitation{font:500 clamp(26px,2.35vw,34px)/1.25 var(--title);color:var(--paper);max-width:26ch;text-wrap:balance}
+.nb{white-space:nowrap}
+.summary{margin-top:16px;max-width:45ch}
+.actions{margin-top:30px}
+.buttons,.sample-links{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.primary,.second,#swap{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;border-radius:4px;min-height:56px;padding:13px clamp(20px,2vw,34px);font:600 16px/1.3 var(--sans);border:1px solid var(--line)}
+.primary{color:var(--on-button);background:var(--button);border-color:var(--button);min-width:178px}
+.primary:hover{box-shadow:0 0 0 3px var(--accent)}
+.second{background:#12171ab8;border-color:#efe6d28c}
+.second:hover,#swap:hover{color:var(--on-button);background:var(--button)}
+.details{margin-top:19px;font-size:14px;color:#d6cfc0}
+.details i{margin:0 7px;font-style:normal;color:var(--accent)}
+.opening:after{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:54%;height:42%;pointer-events:none;background:radial-gradient(ellipse at 78% 100%,#0c1012e0,#0c101299 38%,transparent 72%)}
+.named{position:absolute;right:max(5.5%,calc(50% - 640px));bottom:30px;display:flex;align-items:center;gap:18px;text-align:right;text-decoration:none;font:600 23px/1.15 var(--title);text-shadow:0 1px 10px #000b}
+.named small{display:block;margin-top:5px;font:500 14px/1.4 var(--sans);color:#e4dccb}
+.named:hover span{text-decoration:underline;text-decoration-thickness:1px}
+
+.sample,.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:center;padding:clamp(69px,7.2vw,112px) 0}
+/* one fable, two tellings: the plain painting lies over the warm one and is shown when Plain is chosen */
+.stage{width:100%;max-width:470px;justify-self:center}
+.views{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 14px 34px #3c280a33}
+.views img{display:block;width:100%;height:auto}
+.views .after{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.plain .views .after{opacity:1}
+.tellings{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.tellings span{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font:600 13px/1.3 var(--wide);letter-spacing:.12em;text-transform:uppercase;color:var(--text);transition:color .4s,background .4s,border-color .4s}
+.tellings .one,.plain .tellings .two{color:var(--on-button);background:var(--button);border-color:var(--button)}
+.plain .tellings .one{color:var(--text);background:none;border-color:var(--line)}
+.excerpt{border-left:2px solid var(--accent);padding:0 0 0 22px;margin:26px 0 30px}
+h3{font:600 1.1rem/1.4 var(--wide);color:var(--accent)}
+blockquote{margin-top:9px;font:500 clamp(25px,2.2vw,33px)/1.27 var(--title);color:var(--paper);text-wrap:pretty}
+#swap{padding:10px 19px;min-height:48px;border-color:#8f8266;min-width:192px}
+.sample-links{gap:11px 27px}
+.more{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:16px;font-weight:600;text-decoration:none;min-height:44px}
+.more:hover{text-decoration:underline}
+.story p+p,.story .more{margin-top:18px}
+.story figure{width:100%;max-width:480px;justify-self:center}
+.story figure>a{display:block}
+.story img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.story figcaption{position:relative;width:91%;margin:-52px auto 0;padding:21px 23px;background:var(--panel);border:1px solid var(--line);box-shadow:0 5px 30px #0004;border-radius:4px;font:500 clamp(25px,2.2vw,32px)/1.16 var(--title);text-wrap:balance}
+.story figcaption a{display:block;font:500 15px/1.45 var(--sans);margin-top:12px;color:var(--accent);text-decoration:none}
+.story figcaption a:hover{text-decoration:underline}
+
+.keep{border-top:1px solid var(--line);padding:clamp(69px,7.2vw,112px) 0}
+.book-head{display:flex;align-items:end;justify-content:space-between;gap:28px 60px}
+.book-head p{max-width:56ch}
+.book-head .primary{flex:none}
+/* the ten languages, each a way straight into the book */
+.tongues-title{margin-top:40px}
+.tongues{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tongues a{display:inline-flex;align-items:center;min-height:46px;padding:8px 19px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font:600 17px/1.2 var(--sans)}
+.tongues a:lang(ar){font-family:"Aesop Names","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:20px}
+.tongues a:lang(hi){font-family:"Aesop Names","Noto Serif Devanagari","Kohinoor Devanagari",Mangal,serif}
+.tongues a:lang(ja){font-family:"Aesop Names","Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif}
+.tongues a:lang(zh-Hans){font-family:"Aesop Names","Noto Serif CJK SC","Songti SC",SimSun,serif}
+.tongues a:lang(ko){font-family:"Aesop Names","Noto Serif CJK KR",AppleMyungjo,Batang,serif}
+.tongues a:hover{color:var(--on-button);background:var(--button);border-color:var(--button)}
+.wall{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px;margin-top:40px}
+.wall a{display:block;text-decoration:none;font:600 22px/1.15 var(--title)}
+.wall img{display:block;width:100%;height:auto;border-radius:3px;margin-bottom:11px;transition:box-shadow .2s}
+.wall a:hover img{box-shadow:0 0 0 3px var(--button)}
+.fineprint{display:grid;grid-template-columns:1fr 1fr;gap:28px 8%;border-top:1px solid var(--line);margin-top:56px;padding-top:36px}
+.fineprint p{font-size:16px;margin-top:7px}
+.fineprint a{color:var(--accent);text-decoration-color:currentColor}
+footer{padding:20px 0 50px;background:#0c1012}
+footer p{font-size:14px;color:#c9c1b1;max-width:104ch;margin-top:10px}
+footer p a{color:#e6c88f}
+
+@media(max-width:1000px){
+ .scene{object-position:40% 62%}
+ .sample,.story{gap:5%}
+ .summary{max-width:38ch}
+ .book-head{display:block}.book-head .primary{margin-top:24px}
+}
+@media(max-width:760px){
+ .width{width:min(89%,590px)}
+ nav,footer div>div{gap:17px;height:62px;letter-spacing:.075em}
+ .brand{font-size:13px;letter-spacing:.09em}.home{display:none}
+ .scene{position:static;display:block;width:100%;height:auto;aspect-ratio:1.36;object-position:50% 60%;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}
+ .mast{min-height:0;padding:0 0 38px;margin-top:-26px;text-align:center}
+ .intro .kicker,.buttons{justify-content:center}
+ .kicker{letter-spacing:.12em;gap:9px}
+ h1{font-size:clamp(34px,10.2vw,60px);margin:12px 0}
+ h2{font-size:clamp(37px,8.3vw,51px);margin-bottom:15px}
+ .invitation{font-size:clamp(23px,6.3vw,30px);margin:0 auto}
+ .summary{margin:12px auto 0;max-width:41ch;line-height:1.5}
+ .actions{margin-top:22px}
+ .buttons{gap:10px}.primary,.second{min-height:52px;padding:12px 18px}.buttons .primary,.buttons .second{min-width:0;padding:12px 15px;gap:9px}
+ .details{margin-top:15px}.details i{margin:0 3px}
+ .named,.opening:after{display:none}
+ .sample,.story{grid-template-columns:1fr;gap:34px;padding:52px 0}
+ .sample .words{display:contents}
+ .sample{grid-template-areas:'label' 'title' 'copy' 'cards' 'quote' 'actions';gap:0}
+ .words .kicker{grid-area:label}.words h2{grid-area:title}.words>p{grid-area:copy}
+ .stage{grid-area:cards;margin-top:27px}
+ .excerpt{grid-area:quote;margin:22px 0 16px;padding-left:16px}
+ .sample-links{grid-area:actions}
+ .keep{padding:52px 0}
+ .tongues-title{margin-top:30px}
+ .tongues a{font-size:16px;padding:8px 15px}
+ .wall{grid-template-columns:1fr 1fr;gap:20px 14px;margin-top:30px}.wall a{font-size:20px}
+ .fineprint{grid-template-columns:1fr;margin-top:38px;padding-top:28px}
+}
+@media(max-width:368px){
+ .brand{font-size:13px;letter-spacing:.03em}.nav-play svg{display:none}nav,footer div>div{gap:12px;letter-spacing:.04em}
+ .buttons .primary,.buttons .second{font-size:15px;padding:9px 10px;gap:7px}.buttons{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
