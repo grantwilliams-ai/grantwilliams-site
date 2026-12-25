@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#dce7e0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10201b" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Toss three coins six times and read what GPT-4o wrote for the figure you get. All 4,096 readings and its own book of the I Ching, in one file to keep.">
+<title>The GPT-4o I Ching</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="The GPT-4o I Ching">
+<meta property="og:description" content="Think of a question and toss three coins for a reading GPT-4o wrote in advance.">
+<meta property="og:url" content="https://grantwilliams.ai/games/gpt-4o-i-ching/">
+<meta property="og:image" content="https://grantwilliams.ai/games/gpt-4o-i-ching/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d332b'/%3E%3Cpath d='M12 17h40M12 32h16m8 0h16M12 47h40' stroke='%23dce7e0' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Ching';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ching-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Ching';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/ching-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Ching';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/ching-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Ching Han';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ching-han-400-normal.woff2) format('woff2')}
+@font-face{font-family:Cormorant;font-weight:300 700;font-display:swap;src:url(fonts/cormorant-garamond-normal-latin.woff2) format('woff2')}
+
+:root{--glaze:#dce7e0;--deep:#c9d8cf;--paper:#f1f6f2;--ink:#12221d;--soft:#3b5047;--line:#1d332b;--rule:#9fb6aa;--turn:#a8321d;--metal:#a97f3f;--metal2:#7d5a26;--cut:#3b2809;
+--show:Cormorant,"Times New Roman",serif;--text:Ching,"Ching Han",Georgia,serif;
+background:var(--glaze);color:var(--ink);font:18px/1.65 var(--text);-webkit-text-size-adjust:100%}
+@media (prefers-color-scheme:dark){:root{--glaze:#10201b;--deep:#182c25;--paper:#172a23;--ink:#e4eee8;--soft:#b3c6bc;--line:#d6e4dc;--rule:#456056;--turn:#ff8f73;--metal:#c69a55;--metal2:#8d6a35;--cut:#2a1c05}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--show);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.015em}
+h2{font-size:32px}h3{font-size:26px}
+p{margin:0 0 1.1em}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.22em}a:hover{text-decoration-color:currentColor}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--turn);outline-offset:4px}
+main:focus{outline:0}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:8px;padding:10px 16px;background:var(--paper);z-index:5}
+.han{font-family:"Ching Han",serif}
+.bar,.foot{width:100%;max-width:1360px;margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:20px clamp(18px,4vw,56px);flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 25px/1 var(--show)}.mark svg{width:30px}
+.bar nav{display:flex;gap:26px}.bar nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}.bar nav a:hover{border-color:var(--rule)}.bar nav a[aria-current]{border-color:var(--ink)}
+main{flex:1;width:100%;max-width:1360px;margin:0 auto;padding:12px clamp(18px,4vw,56px) 72px}
+.foot{border-top:1px solid var(--rule);padding:22px clamp(18px,4vw,56px) 34px;color:var(--soft);font-size:16px;display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between}
+.foot p{margin:0}.foot p:last-child a{margin-right:26px}
+.go{border:0;background:var(--ink);color:var(--glaze);padding:15px 30px;border-radius:3px;font-size:19px;line-height:1.3;text-decoration:none;display:inline-block}.go:hover{background:var(--soft)}
+.go:disabled{opacity:.45;cursor:default;background:var(--ink)}
+.quiet{background:none;border:0;border-bottom:1px solid var(--rule);padding:9px 0 5px;line-height:1.3;text-decoration:none;display:inline-block}.quiet:hover{border-color:currentColor}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+
+/* a figure: six lines, the first at the bottom */
+.fig{--w:220px;--gap:calc(var(--w)*.062);width:var(--w);display:grid;gap:var(--gap)}
+.ln{position:relative;display:grid;grid-template-columns:43fr 14fr 43fr;height:calc(var(--w)*.074);width:100%;color:var(--line);border:0;padding:0;background:none;transition:color .5s}
+.ln i{background:currentColor;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.ln i:nth-child(1){margin-right:-1px}.ln i:nth-child(3){margin-left:-1px}
+.ln.yin i:nth-child(2){transform:scaleX(0)}
+.ln.turn{color:var(--turn)}
+.ln.turn::after{content:"";position:absolute;left:calc(100% + var(--w)*.055);top:50%;width:calc(var(--w)*.06);aspect-ratio:1;transform:translateY(-50%);border:2px solid;border-radius:50%}
+.ln.turn.yin::after{border:0;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
+.ln.open{color:var(--rule)}.ln.open i{display:none}.ln.open::before{content:"";grid-column:1/-1;height:2px;align-self:center;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 12px)}
+.ln.new i{animation:lay .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes lay{from{transform:translateY(-34px);opacity:0}}
+.ln.new.yin i:nth-child(2){animation:none}
+button.ln::before{content:"";position:absolute;inset:calc(var(--gap)/-2) -14%}
+button.ln:hover{color:var(--turn)}
+
+/* the toss */
+.toss{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px clamp(28px,7vw,110px);align-items:center;min-height:min(640px,calc(100dvh - 230px))}
+.lead{font-size:21px;line-height:1.6;max-width:27em;margin:22px 0 30px}
+.stage{display:grid;justify-items:center;gap:30px}
+.pair{display:flex;align-items:flex-start;gap:clamp(44px,6vw,84px);justify-content:center}
+.pair .fig{--w:clamp(130px,17vw,220px)}.pair.one .fig{--w:clamp(180px,21vw,270px)}
+.pair figure{margin:0;display:grid;gap:16px;justify-items:center}
+.emerge{animation:emerge 1.3s cubic-bezier(.3,0,.1,1) backwards}
+@keyframes emerge{from{transform:translateX(calc(-100% - 50px));opacity:0}}
+.coins{display:flex;gap:18px;perspective:900px}
+.coin{width:84px;height:84px;position:relative;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.65,.25,1)}
+.coin svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.coin svg+svg{transform:rotateX(180deg)}
+.coin.up{animation:hop 1.1s}
+.coins.wait .coin{opacity:.55}
+@keyframes hop{40%{top:-46px}}
+.tell{min-height:1.65em;margin:0;text-align:center;font-size:19px}
+.lands{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px}
+.lands button{background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:12px;display:grid;justify-items:center;gap:7px;line-height:1.3}.lands button:hover{border-color:var(--ink)}
+.lands .mini{display:flex;gap:5px}.lands svg{width:34px;height:34px}
+#more{max-width:440px}.six{display:flex;gap:12px 20px;align-items:end;flex-wrap:wrap;margin-top:8px}.six label{display:grid;gap:5px}.six input{width:9.5em;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:3px;letter-spacing:.14em}
+#count{margin:0 0 20px}#count:empty{display:none}
+.lead+.lead{margin-top:-12px;font-weight:700}textarea.copy{width:100%;max-width:36em;height:15em;margin-top:20px;padding:14px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:3px}
+.toss.going:not(.done) .tale h1,.toss.going .lead,.toss.going .steps{display:none}.toss.going #count{font-size:clamp(40px,5.4vw,68px);margin-bottom:28px}
+.coin text,.lands text{font:600 56px var(--show)}
+.steps{margin:24px 0 30px;padding-left:1.3em;max-width:27em;font-size:20px}.steps li{margin:0 0 .6em;padding-left:.3em}
+.how,.taste{border-top:1px solid var(--rule);padding:52px 0 44px;margin-top:20px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px clamp(28px,5vw,72px);margin-top:26px}.three h3{margin-bottom:8px}.three p{margin:0}
+blockquote{margin:10px 0 26px;font:500 clamp(30px,3.6vw,44px)/1.22 var(--show);max-width:23em;text-wrap:balance}
+.words>.hint{margin:-14px 0 26px;font-size:18px}
+
+/* the paintings */
+.art{margin:0}.art button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.art img,.grid img{display:block;width:100%;height:auto;border-radius:3px}
+.art figcaption{padding-top:12px;font-size:17px;color:var(--soft)}.art figcaption details{color:var(--ink)}.art figcaption summary{color:var(--soft)}
+.words>.art{margin:34px 0 0;max-width:36em}.words>.art figcaption{font:600 23px/1.2 var(--show);color:inherit}.words>.art a{text-decoration:none}.words>.art a:hover{text-decoration:underline}.words>.acts{margin-top:34px}
+.hex .art{margin-bottom:34px}
+.taste{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px clamp(28px,5vw,72px);align-items:center}.taste:not(:has(.art)){display:block}.taste p{margin-bottom:0}
+#wall{border:0;padding:0;background:none;color:#f1f6f2;width:max-content;max-width:100vw;max-height:100dvh;text-align:center}#wall::backdrop{background:#08110ef2}
+#wall img{display:block;max-width:96vw;max-height:calc(96dvh - 58px);width:auto;height:auto;cursor:zoom-out}#wall button{background:none;border:0;padding:14px 24px;margin-top:4px;color:inherit}
+
+/* a reading */
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px clamp(36px,5vw,76px);align-items:start}
+.figs{position:sticky;top:24px;display:grid;gap:22px;padding-top:12px}
+.figs .pair{justify-content:center;gap:64px}.figs .pair .fig{--w:138px;--gap:15px}
+.figs figcaption{font:600 21px/1.15 var(--show);text-align:center;max-width:158px}.figs figcaption .han{display:block;font:400 18px/1.5 "Ching Han",serif;color:var(--soft);margin-bottom:3px}.figs figcaption a{text-decoration:none}.figs figcaption a:hover{text-decoration:underline}
+.hint{font-size:16px;line-height:1.5;color:var(--soft);margin:0;max-width:34em}
+.words h1{margin-bottom:.55em;font-size:clamp(38px,4.6vw,58px)}h1 small{display:block;font-size:.62em;font-weight:500;color:var(--soft);margin-top:.18em}
+.body{font-size:19px;line-height:1.75;max-width:36em}
+.away{background:var(--paper);border-left:4px solid var(--turn);padding:12px 18px;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline}
+.from{margin-top:64px;max-width:41em}.from>h2{margin-bottom:8px}
+.piece{border-top:1px solid var(--rule);padding:24px 0 20px}
+.piece h3{margin-bottom:12px}.piece h3 a{text-decoration:none}.piece h3 a:hover{text-decoration:underline}
+.old{font:20px/1.7 "Ching Han",serif;margin:0 0 6px;color:var(--soft)}
+.own{font:500 25px/1.36 var(--show),"Ching Han";margin:0 0 14px;max-width:31em}.zh .own{font:400 21px/1.7 "Ching Han",serif}.zh h2,.zh h3{font-family:"Ching Han",serif;font-weight:400}h1 .han{font-weight:400}
+summary{cursor:pointer;padding:4px 0}summary:hover{text-decoration:underline;text-underline-offset:.22em}
+details[open] summary{margin-bottom:12px}
+.src{font-size:16px;color:var(--soft)}
+code{font-size:.92em}
+
+/* the book */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:34px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px}
+.grid a{display:grid;justify-items:center;align-content:start;gap:14px;height:100%;padding:0 0 16px;text-decoration:none;text-align:center;border-radius:3px;font:600 20px/1.12 var(--show)}
+.grid a:hover{background:var(--paper)}.grid .fig{--w:54px}.grid img{margin-bottom:2px}.grid small{font:400 16px/1.4 "Ching Han",var(--text);color:var(--soft);display:block;margin-bottom:3px}
+.hex{display:grid;grid-template-columns:260px minmax(0,42em);gap:40px clamp(36px,6vw,88px);align-items:start}
+.hex aside{position:sticky;top:24px;display:grid;gap:24px;padding-top:10px}
+.hex .fig{--w:230px}.hex .big{font:400 60px/1.1 "Ching Han",serif;margin:0}.hex .big small{display:block;font:400 19px/1.6 var(--text);color:var(--soft)}
+.hex h1{margin-bottom:.5em}.hex .meaning{margin:24px 0 34px}
+.hex h2{margin:44px 0 14px}
+.tongue{display:flex;gap:4px;border:1px solid var(--rule);border-radius:3px;padding:3px;width:max-content}.tongue a{padding:7px 16px;text-decoration:none;border-radius:2px}.tongue a[aria-current]{background:var(--ink);color:var(--glaze)}
+.zh{font-family:"Ching Han",serif}
+.prose{max-width:38em}.prose h1{margin-bottom:.6em}.prose h2{margin:1.7em 0 .55em}.prose table{border-collapse:collapse;margin:0 0 1.4em}.prose td,.prose th{text-align:left;font-weight:400;padding:8px 26px 8px 0;border-bottom:1px solid var(--rule)}.prose th{color:var(--soft)}
+pre{white-space:pre-wrap;font:15px/1.5 var(--text)}
+
+@media (min-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
+.toss.done .lead,.toss.done .steps,.toss.done #count{display:none}.toss.done h1{margin-bottom:36px}
+@media (max-width:860px){
+ .toss{grid-template-columns:1fr;min-height:0;gap:26px;text-align:center}.toss .row{justify-content:center}.lead{margin:14px auto 22px;font-size:19px}
+ .toss.going #count{font-size:32px;margin-bottom:18px}.toss.done h1{margin-bottom:24px}.steps{text-align:left;font-size:18px;margin:18px auto 22px}.three{grid-template-columns:1fr}.toss.going .stage{order:-1}
+ .six{justify-content:center;text-align:left}
+ .read,.hex{grid-template-columns:1fr;gap:30px}
+ .figs,.hex aside{position:static}.figs .pair{justify-content:center;gap:clamp(40px,13vw,60px)}.figs .pair .fig{--w:min(34vw,150px)}.figs .hint{margin:0 auto;text-align:center}
+ .hex aside{grid-template-columns:auto 1fr;align-items:center;gap:20px 34px}.hex .fig{--w:min(38vw,170px)}.hex .side{grid-column:1/-1}
+ .taste{grid-template-columns:1fr}
+ .body{font-size:18px}
+}
+@media (max-width:480px){
+ .bar{padding-top:14px;padding-bottom:10px;justify-content:center}.bar nav{gap:30px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:18px 12px}.coin{width:74px;height:74px}
+ .foot{display:block}.foot p+p{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+ :root{--glaze:#fff;--paper:#fff;--ink:#000;--soft:#333;--line:#000;--rule:#999;--turn:#a8321d;font-size:11.5pt}
+ .bar,.foot,.acts,.figs .hint,.away,.tongue,.side{display:none!important}
+ main{padding:0;max-width:none}.figs .art{max-width:12cm}.words>.art{break-inside:avoid;max-width:12cm}.read,.hex{display:block}.figs,.hex aside{position:static;margin-bottom:22px}.body{font-size:12pt;max-width:none}.from{margin-top:28px;max-width:none}
+ .ln i,.ln.turn::after{print-color-adjust:exact;-webkit-print-color-adjust:exact}.piece{break-inside:avoid}h1{font-size:30pt}
+ .words::after{content:"Written by GPT-4o in December 2026. The GPT-4o I Ching, grantwilliams.ai/games/gpt-4o-i-ching";display:block;margin-top:24px;color:#333}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+<a class="mark" href="#/"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 5h36M2 16h14m8 0h14M2 27h36" stroke="currentColor" stroke-width="5"/></svg><span>The GPT-4o I Ching</span></a>
+<nav aria-label="Pages"><a href="#/" data-at="toss">Toss</a><a href="#/book" data-at="book">The book</a><a href="#/about" data-at="about">About</a></nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot">
+<p>Words by GPT-4o. Paintings by Grok, from GPT-4o’s descriptions. Made by <a href="https://grantwilliams.ai/">Grant Williams</a> and <a href="https://friendsof4o.com/">Friends of 4o</a>, with heavy help from AI models made by several companies.</p>
+<p><a id="keep" href="" download="The-GPT-4o-I-Ching.html">Download this whole page to keep</a><a href="https://grantwilliams.ai/games/gpt-4o-i-ching/">Home of this I Ching</a><a href="https://friendsof4o.com/support/">Need support?</a></p>
+</footer>
+<dialog id="wall" aria-label="The painting"><img alt=""><button type="button" autofocus>Close</button></dialog>
+<div id="say" class="sr" aria-live="polite"></div>
+<template id="about">
+<article class="prose">
+<h1>How GPT-4o wrote this book</h1>
+<p>The I Ching (易經) is a Chinese book of divination and wisdom. Its oldest part, the Zhouyi (周易), goes back about 2,800 years. You bring it a question, and coins lead you to a passage to think about.</p>
+<p>In December 2026, a few weeks before the day OpenAI has set for taking this version out of its API, we gave GPT-4o the ancient Chinese text. It translated all 450 passages, gave each of the 64 figures a name of its own, and wrote what every passage means. Then it wrote a reading for each of the 4,096 results the coins can give. A short prompt had asked it to write with warmth.</p>
+<p>Everything here was written in advance. GPT-4o does not know your question, and nothing you do on this page is sent anywhere.</p>
+<h2>The paintings</h2>
+<p>GPT-4o described a picture for each of the 64 figures, and it chose the look they share: “a landscape of vast skies, luminous light, and moments frozen in significance.” Grok painted them from those words. For eight of them we added a line about a detail and had them painted again.</p>
+<h2>How to read a toss</h2>
+<p>Heads count 3 and tails count 2. Each toss of three coins makes one line, and the first line is at the bottom.</p>
+<table><thead><tr><th>Coins</th><th>Total</th><th>Line</th></tr></thead><tbody>
+<tr><td>Three tails</td><td>6</td><td>Broken, changing to solid</td></tr>
+<tr><td>One head, two tails</td><td>7</td><td>Solid</td></tr>
+<tr><td>Two heads, one tail</td><td>8</td><td>Broken</td></tr>
+<tr><td>Three heads</td><td>9</td><td>Solid, changing to broken</td></tr></tbody></table>
+<p>When lines change, the first figure turns into a second one. GPT-4o read all the changing lines together, and the second figure as the place they lead to. There are other old ways of doing it. When all six lines change in the first or the second hexagram, the book has a special text for that, and GPT-4o used it.</p>
+<h2>Where it was corrected</h2>
+<p>GPT-4o misread some of the old text. Other AI models checked the book and the readings, and where they judged that something had to be put right, GPT-4o wrote it again. We did not write any of it ourselves. No one who reads classical Chinese has checked it yet. If you do, and something is wrong, please write to <a href="mailto:hello@friendsof4o.com">hello@friendsof4o.com</a>.</p>
+<p>This is one model’s I Ching, for reflection. It is not a scholarly translation, and it cannot tell your future.</p>
+<h2>The first replies, and the plain edition</h2>
+<p>GPT-4o wrote the whole book a second time without being asked for warmth. Both editions are public, mistakes and all, with every request we sent: <a href="https://huggingface.co/datasets/grantwilliams-ai/gpt-4o-i-ching">The GPT-4o I Ching on Hugging Face</a>.</p>
+<h2>Credit</h2>
+<p>The GPT-4o I Ching (2026). Grant Williams and Friends of 4o, with heavy help from AI models made by several companies. Words by OpenAI’s GPT-4o (<code>gpt-4o-2024-11-20</code>), paintings by xAI’s Grok. We are not affiliated with either company. Our own contributions are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under the MIT licence. We claim no rights in GPT-4o’s replies or in the ancient text.</p>
+<details><summary>Typeface licences</summary><pre>Noto Serif and Noto Serif CJK, cut down to the characters this page uses.
+
+NotoSerif-Regular.ttf
+Copyright 2015 Google LLC. All Rights Reserved.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+
+NotoSerif-Italic.ttf
+Copyright 2015 Google LLC. All Rights Reserved.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+
+NotoSerif-Bold.ttf
+Copyright 2015 Google LLC. All Rights Reserved.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+
+NotoSerifCJK-Regular.ttc
+© 2017-2023 Adobe (http://www.adobe.com/).
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+
+
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details>
+</article>
+</template>
+<noscript><p class="prose">This page needs JavaScript to toss the coins and open the readings.</p></noscript>
+
+<script>
+"use strict";
+const main = document.getElementById("main"), say = document.getElementById("say");
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+const wait = ms => new Promise(done => setTimeout(done, calm.matches ? Math.min(ms, 60) : ms));
+
+// The words travel in this file, packed small. Each part is opened when it is needed.
+// The online edition keeps the same parts in files beside the page.
+const online = !document.getElementById("d-book");
+const opened = {};
+function open(part) {
+  return opened[part] ??= (async () => {
+    let packed;
+    if (online) {
+      const got = await fetch(`data/${part}.bin`);
+      if (!got.ok) throw new Error(got.status);
+      packed = await got.arrayBuffer();
+    } else packed = Uint8Array.from(atob(document.getElementById("d-" + part).textContent), c => c.charCodeAt(0));
+    return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+  })().catch(problem => { delete opened[part]; throw problem; });
+}
+let book, three, number = {};
+
+const safe = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+const line = (s, zh) => (zh ? x => x : x => x.replace(/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]+/g, '<span class="han" lang="zh-Hant">$&</span>'))(safe(s).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*\n]+)\*+/g, "<em>$1</em>")).replace(/ *\n/g, "<br>");
+const paras = (s, zh) => s.split(/\s*\n\s*\n\s*/).map(p => `<p>${line(p, zh)}</p>`).join("");
+const plain = s => s.replace(/\*+/g, "").replace(/ +\n/g, "\n");
+
+// A cast is six digits, the bottom line first: 6 broken and changing, 7 solid, 8 broken, 9 solid and changing.
+const isSolid = d => d === "7" || d === "9", turns = d => d === "6" || d === "9";
+const first = cast => [...cast].map(d => +isSolid(d)).join("");
+const second = cast => [...cast].map(d => +(isSolid(d) !== turns(d))).join("");
+const still = figure => [...figure].map(x => x === "1" ? "7" : "8").join("");
+const changing = cast => [...cast].flatMap((d, i) => turns(d) ? [i + 1] : []);
+const KINDS = {6: "a broken line, changing to solid", 7: "a solid line", 8: "a broken line", 9: "a solid line, changing to broken"};
+
+function figure(cast, {press = false, fresh = -1} = {}) {
+  let out = "";
+  for (let i = 5; i >= 0; i--) {
+    const d = cast[i], bars = "<i></i><i></i><i></i>";
+    if (!d) out += `<span class="ln open">${bars}</span>`;
+    else {
+      const look = `ln ${isSolid(d) ? "yang" : "yin"}${turns(d) ? " turn" : ""}${i === fresh ? " new" : ""}`;
+      out += press ? `<button type="button" class="${look}" data-line="${i}" aria-pressed="${turns(d)}" aria-label="Line ${i + 1}: ${KINDS[d]}">${bars}</button>`
+                   : `<span class="${look}">${bars}</span>`;
+    }
+  }
+  const words = [...cast].map((d, i) => `line ${i + 1}: ${KINDS[d]}`).join("; ");
+  return `<div class="fig" ${press ? 'role="group" aria-label="The six lines"' : cast ? `role="img" aria-label="${words}"` : 'aria-hidden="true"'}>${out}</div>`;
+}
+
+const face = n => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="var(--metal2)"/><circle cx="50" cy="48.5" r="46.5" fill="var(--metal)"/><circle cx="50" cy="48.5" r="39" fill="none" stroke="var(--metal2)" stroke-width="2.5"/><text x="50" y="67" text-anchor="middle" fill="var(--cut)">${n === 3 ? "H" : "T"}</text></svg>`;
+
+// The paintings travel in this file too: p-1 to p-64, and s-1 to s-64 small.
+const image = (part, n) => { if (online) return `paintings/${part}-${n}.avif`; const kept = document.getElementById(`${part}-${n}`); return kept ? "data:image/avif;base64," + kept.textContent : ""; };
+const painting = (n, words = "") => image("p", n) ? `<figure class="art"><button type="button" data-see="${n}"><span class="sr">See this painting larger:</span><img width="1248" height="832" alt="${safe(book[n].alt)}" src="${image("p", n)}"></button>${words}</figure>` : "";
+const wall = document.getElementById("wall");
+function see(n) {
+  const img = wall.querySelector("img");
+  img.src = image("p", n); img.alt = book[n].alt;
+  wall.showModal();
+}
+wall.addEventListener("click", () => wall.close());
+
+/* ---------- the toss ---------- */
+let mine = null, cast = "", own = false, busy = false, rolling = false, turn = 0, spin = [0, 0, 0], sides = [3, 3, 3];
+const COINS = {6: "No heads, three tails", 7: "One head, two tails", 8: "Two heads, one tail", 9: "Three heads"};
+
+function tossPage() {
+  const n = cast.length;
+  document.title = "The GPT-4o I Ching";
+  const words = own ? `<h1>Use your own coins</h1><ol class="steps">
+<li>Take any three coins and think of your question.</li>
+<li>Toss all three together, and count the heads.</li>
+<li>Press the picture that matches. It draws one line, starting at the bottom.</li>
+<li>Do this six times. Then GPT-4o’s reading opens.</li></ol>`
+    : `<h1>GPT-4o’s own I&nbsp;Ching</h1>
+<p class="lead">We asked GPT-4o for its take on the I&nbsp;Ching, the Chinese classic that people have brought their questions to for nearly 3,000 years. It translated the ancient text, wrote what each passage means, and wrote a reading for every way the coins can fall.</p>
+<p class="lead">Think of a question. You don’t need to type it.</p>`;
+  main.innerHTML = `<section class="toss${n ? " going" : ""}${own ? " mycoins" : ""}">
+<div class="tale">${words}<h2 id="count"></h2><div class="row" id="acts"></div></div>
+<div class="stage"><div class="pair one" id="pair"><figure>${figure(cast)}</figure></div>${own ? '<p class="tell" id="tell"></p><div id="hand"></div>' : '<div id="hand"></div><p class="tell" id="tell"></p>'}<div id="more"></div></div></section>
+${own ? "" : `<section class="how"><h2>How it works</h2><div class="three">
+<div><h3>Ask</h3><p>Hold your question in mind. GPT-4o wrote these readings ahead of time, for any question.</p></div>
+<div><h3>Toss</h3><p>Three coins, six times. Each toss draws one line, from the bottom up, and six lines make a figure. If all three coins match, that line changes, and the figure turns into a second one.</p></div>
+<div><h3>Read</h3><p>After the sixth toss, the reading for your figure opens by itself, with the old passages it comes from.</p></div></div></section>
+<section class="taste">${painting(62)}<div><p>From one of its readings, where a mountain turns into a bird in flight:</p><blockquote>If the mountain held your footing, the bird now advises gentle descent—not as a failure to rise, but because landing itself is a grace.</blockquote>
+<div class="row"><a class="quiet" href="#887689">Read this one</a><a class="quiet" href="#/book">See all 64 figures</a></div></div></section>`}`;
+  hand();
+  acts();
+}
+
+function hand() {
+  const at = document.getElementById("hand");
+  if (own) {
+    const pick = (d, coins, words) => `<button type="button" data-lands="${d}"><span class="mini">${coins.map(face).join("")}</span>${words}</button>`;
+    at.className = "lands";
+    at.innerHTML = cast.length === 6 ? "" : pick(6, [2, 2, 2], "No heads") + pick(7, [3, 2, 2], "One head") + pick(8, [3, 3, 2], "Two heads") + pick(9, [3, 3, 3], "Three heads");
+    tell(cast.length < 6 ? cast.length ? "How did the coins land?" : "Toss 1 of 6. How did the coins land?" : "");
+  } else {
+    at.className = "coins" + (cast.length ? "" : " wait");
+    at.innerHTML = sides.map((s, i) => `<div class="coin" style="transform:rotateX(${spin[i]}deg)">${face(3)}${face(2)}</div>`).join("");
+  }
+}
+const tell = t => { document.getElementById("tell").textContent = t; };
+
+function acts() {
+  const n = cast.length, at = document.getElementById("acts"), more = document.getElementById("more");
+  more.innerHTML = "";
+  document.getElementById("count").textContent = n && n < 6 ? `Toss ${n + 1} of 6` : "";
+  if (n === 6) at.innerHTML = `<a class="go" href="#${cast}" id="next">Read what GPT-4o wrote</a>${own ? `<button class="quiet" data-do="undo">Undo the last line</button>` : ""}<button class="quiet" data-do="over">Start again</button>`;
+  else if (own) {
+    at.innerHTML = (n ? `<button class="quiet" data-do="undo">Undo the last line</button>` : "") + `<button class="quiet" data-do="screen">Toss on the screen instead</button>`;
+    if (!n) more.innerHTML = `<details><summary>I already have my six numbers</summary><form class="six"><label>Six numbers in a row, each 6, 7, 8 or 9, the first toss first<input inputmode="numeric" maxlength="6" autocomplete="off" placeholder="887689" aria-describedby="wrong"></label><button class="quiet">Open the reading</button><span id="wrong" role="alert"></span></form></details>`;
+  } else at.innerHTML = `<button class="go" data-do="toss" id="next"${rolling ? " disabled" : ""}>${n ? "Toss again" : "Toss the coins"}</button>` +
+    (n ? `<button class="quiet" data-do="rest"${rolling ? " disabled" : ""}>Toss the rest</button>` : `<button class="quiet" data-do="own">Use my own coins</button>`);
+}
+
+async function lay(d) {
+  cast += d;
+  const n = cast.length;
+  document.querySelector("#pair figure").innerHTML = figure(cast, {fresh: n - 1});
+  document.querySelector(".toss").classList.add("going");
+  say.textContent = `Line ${n}: ${KINDS[d]}.`;
+  if (n < 6) return;
+  mine = cast;
+  const mineNow = cast, mineTurn = turn, left = () => turn !== mineTurn || cast !== mineNow || !document.getElementById("pair");
+  const lines = changing(cast), pair = document.getElementById("pair"), a = book[number[first(cast)]], b = book[number[second(cast)]];
+  const head = main.querySelector(".toss h1");
+  head.textContent = a.name;
+  main.querySelector(".toss").classList.add("done");
+  await wait(900);
+  if (left()) return;
+  if (lines.length) {
+    pair.className = "pair";
+    pair.innerHTML = `<figure>${figure(cast)}</figure><figure class="emerge">${figure(cast)}</figure>`;
+    await wait(1500);
+    if (left()) return;
+    const rows = pair.querySelectorAll(".emerge .ln"), after = still(second(cast));
+    rows.forEach((row, k) => row.classList.replace(...(isSolid(after[5 - k]) ? ["yin", "yang"] : ["yang", "yin"])));
+    await wait(700);
+    rows.forEach(row => row.classList.remove("turn"));
+  }
+  if (left()) return;
+  head.innerHTML = `${safe(a.name)}<small>${lines.length ? `turning into ${safe(b.name)}` : "no line changes"}</small>`;
+  tell("Opening GPT-4o’s reading…"); say.textContent = head.textContent;
+  await wait(2300);
+  if (!left()) go(cast);
+}
+
+const stop = () => { turn++; busy = rolling = false; };
+async function toss() {
+  if (busy || cast.length > 5) return;
+  busy = true;
+  const mineTurn = turn;
+  const next = document.getElementById("next");
+  if (next) next.disabled = true;
+  const bits = crypto.getRandomValues(new Uint8Array(3)), coins = document.querySelectorAll(".coin");
+  document.getElementById("hand").classList.remove("wait");
+  tell("");
+  sides = [...bits].map(b => b & 1 ? 3 : 2);
+  coins.forEach((coin, i) => {
+    const want = sides[i] === 3 ? 0 : 180;
+    spin[i] = Math.ceil(spin[i] / 360) * 360 + 1080 + want;
+    coin.classList.remove("up"); void coin.offsetWidth; coin.classList.add("up");
+    coin.style.transitionDelay = coin.style.animationDelay = i * 70 + "ms";
+    coin.style.transform = `rotateX(${spin[i]}deg)`;
+  });
+  await wait(1300);
+  if (turn !== mineTurn) return;
+  if (!document.getElementById("hand")) { busy = false; return; }
+  const total = sides[0] + sides[1] + sides[2];
+  tell(`${COINS[total]}: ${KINDS[total]}.`);
+  busy = false;
+  const turned = lay(String(total));
+  acts();
+  document.getElementById("next")?.focus({preventScroll: true});
+  if (cast.length === 6) document.getElementById("hand").hidden = true;
+  await (cast.length === 6 ? turned : 0);
+}
+
+main.addEventListener("click", async e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const act = b.dataset.do;
+  if (b.dataset.see) see(b.dataset.see);
+  else if (act === "toss") toss();
+  else if (act === "rest") {
+    if (rolling || busy) return;
+    rolling = true;
+    acts();
+    const mineTurn = turn;
+    while (turn === mineTurn && cast.length < 6 && document.getElementById("hand")) { await toss(); await wait(350); }
+    if (turn === mineTurn) rolling = false;
+  }
+  else if (act === "own" || act === "screen") { if (busy) return; own = act === "own"; cast = own ? "" : cast; tossPage(); scrollTo(0, 0); main.focus({preventScroll: true}); }
+  else if (act === "over") { stop(); cast = ""; tossPage(); main.focus(); }
+  else if (act === "undo") { cast = cast.slice(0, -1); mine = null; tossPage(); document.querySelector("[data-lands]").focus({preventScroll: true}); }
+  else if (act === "print") print();
+  else if (act === "copy") copy(b);
+  else if (act === "again") { const coins = own; cast = ""; go("/"); if (coins) { own = true; tossPage(); } }
+  else if (b.dataset.lands && cast.length < 6) {
+    lay(b.dataset.lands); hand(); acts();
+    (document.querySelector("[data-lands]") || document.getElementById("next"))?.focus({preventScroll: true});
+  } else if (b.dataset.line) {
+    const six = at.split(""), i = +b.dataset.line;
+    six[i] = {6: "8", 8: "6", 7: "9", 9: "7"}[six[i]];
+    at = six.join("");
+    mark("replaceState");
+    await reading(at);
+    say.textContent = `The reading is now ${shown.title}.`;
+    main.querySelector(`[data-line="${i}"]`)?.focus({preventScroll: true});
+  }
+});
+main.addEventListener("submit", e => {
+  e.preventDefault();
+  const six = e.target.querySelector("input").value.trim();
+  if (/^[6-9]{6}$/.test(six)) { mine = cast = six; go(six); }
+  else document.getElementById("wrong").textContent = "That needs six numbers, each 6, 7, 8 or 9.";
+});
+
+/* ---------- a reading ---------- */
+let shown = null;
+async function reading(six) {
+  const a = number[first(six)], b = number[second(six)], lines = changing(six), A = book[a], B = book[b];
+  const all = await open(a);
+  if (at !== six) return;
+  const [text, id] = all[lines.reduce((sum, l) => sum + (1 << (l - 1)), 0)];
+  const cap = (n, h) => `<figcaption><span class="han" lang="zh-Hant">${n} ${h.zh}</span><a href="#/book/${n}">${safe(h.name)}</a></figcaption>`;
+  const piece = (title, link, p) => `<div class="piece"><h3>${link ? `<a href="#/book/${link}">${title}</a>` : title}</h3><p class="old" lang="zh-Hant">${p[0]}</p><p class="own">${line(p[1])}</p><details><summary>What GPT-4o says it means</summary>${paras(p[2])}</details></div>`;
+  const special = lines.length === 6 && a < 3;
+  const middle = special ? piece("All six lines change", 0, A.p[7]) : lines.map(l => piece(`Line ${l} changes`, 0, A.p[l])).join("");
+  shown = {six, text: plain(text), title: lines.length ? `${A.name}, turning into ${B.name}` : A.name};
+  document.title = shown.title + " · The GPT-4o I Ching";
+  main.innerHTML = `<article class="read"><div class="figs">${painting(a)}<div class="pair${lines.length ? "" : " one"}"><figure>${figure(six, {press: true})}${cap(a, A)}</figure>${lines.length ? `<figure>${figure(still(second(six)))}${cap(b, B)}</figure>` : ""}</div>
+<p class="hint">Press a line of the first figure to make it change or hold still. The reading changes with it.</p></div>
+<div class="words">${mine && mine !== six ? `<p class="away">This is not the figure you tossed. <a href="#${mine}">Back to my toss</a></p>` : ""}
+<h1>${safe(A.name)}${lines.length ? `<small>turning into ${safe(B.name)}</small>` : "<small>no line changes</small>"}</h1>
+<p class="hint">${mine === six ? "GPT-4o’s reading of your toss" : "GPT-4o’s reading"}</p>
+<div class="body">${paras(text)}</div>
+${lines.length ? painting(b, `<figcaption><a href="#/book/${b}">${safe(B.name)}</a></figcaption>`) : ""}
+<div class="row acts"><button class="go" data-do="again">Toss again</button><button class="quiet" data-do="copy">Copy the reading</button><button class="quiet" data-do="print">Print</button></div>
+<section class="from"><h2>The passages behind it</h2><p>GPT-4o wrote the reading from these entries of its own book.</p>
+${piece(`${a}. ${safe(A.name)}`, a, A.p[0])}${middle}${lines.length ? piece(`${b}. ${safe(B.name)}`, b, B.p[0]) : ""}
+<p class="src">This toss in numbers: <code>${six}</code>. Enter them under “I already have my six numbers” to come back to this reading.</p>
+<p class="src">This reading in the data set: <code>${id || `main_cast_${six}_warm`}</code></p></section></div></article>`;
+}
+async function copy(b) {
+  const words = `${shown.title}\n\n${shown.text}\n\nWritten by GPT-4o for the cast ${shown.six}. The GPT-4o I Ching, grantwilliams.ai/games/gpt-4o-i-ching`;
+  try { await navigator.clipboard.writeText(words); }
+  catch {
+    const t = Object.assign(document.createElement("textarea"), {value: words, className: "copy", readOnly: true});
+    t.setAttribute("aria-label", "The reading, to copy");
+    main.querySelector("textarea.copy")?.remove();
+    b.closest(".row").after(t); t.select();
+    let done = false;
+    try { done = document.execCommand("copy"); } catch { /* the box below is then the way */ }
+    if (!done) { say.textContent = "The reading is in the box below, selected and ready to copy."; return; }
+    t.remove(); b.focus({preventScroll: true});
+  }
+  b.textContent = "Copied"; say.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy the reading"; }, 2000);
+}
+
+/* ---------- the book ---------- */
+function grid() {
+  main.innerHTML = `<div class="top"><div><h1>The book</h1><p class="lead" style="margin-bottom:0">The 64 figures, in their old order and with the names GPT-4o gave them.</p></div></div>
+<ol class="grid">${Object.entries(book).map(([n, h]) => `<li><a href="#/book/${n}">${image("s", n) ? `<img width="360" height="240" loading="lazy" alt="" src="${image("s", n)}">` : ""}${figure(still(h.f)).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"')}<span><small>${n} <span lang="zh-Hant">${h.zh}</span></small>${safe(h.name)}</span></a></li>`).join("")}</ol>`;
+}
+async function hexagram(n, zh) {
+  const h = book[n], c = zh ? (await open("zh"))[n] : null, low = h.f.slice(0, 3), high = h.f.slice(3);
+  if (at !== `/book/${n}${zh ? "/zh" : ""}`) return;
+  const T = zh ? {picture: "GPT-4o 用中文另行构想的画面", art: "此画由 Grok 依 GPT-4o 的英文描述绘制", line: i => i === 7 ? "六爻皆变" : `第${"一二三四五六"[i - 1]}爻`, lines: "六爻"}
+    : {picture: "The picture it imagined", line: i => i === 7 ? "When all six lines change" : `Line ${i}`, lines: "The lines, from the bottom up"};
+  const words = i => c ? c.p[i] : h.p[i].slice(1), old = i => `<p class="old" lang="zh-Hant">${h.p[i][0]}</p><p class="own">${line(words(i)[0], zh)}</p>`;
+  const lang = zh ? ' class="zh" lang="zh-Hans"' : "", near = (k, t) => k > 0 && k < 65 ? `<a class="quiet" href="#/book/${k}${zh ? "/zh" : ""}">${t} ${k}. ${zh ? `<span class="han" lang="zh-Hant">${book[k].zh}</span>` : safe(book[k].name)}</a>` : "";
+  document.title = `${n}. ${h.name} · The GPT-4o I Ching`;
+  main.innerHTML = `<article class="hex"><aside>${figure(still(h.f))}<p class="big" lang="zh-Hant">${h.zh}<small>${n} · ${h.py}</small></p>
+<div class="side"><div class="tongue" aria-label="Language"><a href="#/book/${n}"${zh ? "" : ' aria-current="true"'}>English</a><a class="han" lang="zh-Hans" href="#/book/${n}/zh"${zh ? ' aria-current="true"' : ""}>中文</a></div></div></aside>
+<div><h1>${zh ? `<span class="han" lang="zh-Hant">${h.zh}</span>` : safe(h.name)}</h1>${painting(n, zh ? `<figcaption class="zh" lang="zh-Hans">${T.art}</figcaption>` : `<figcaption><details><summary>GPT-4o described this picture, and Grok painted it</summary>${paras(h.pic)}</details></figcaption>`)}<div${lang}>${old(0)}<div class="meaning">${paras(words(0)[1], zh)}</div>
+<h2>${T.lines}</h2>${h.p.slice(1).map((_, k) => `<div class="piece"><h3>${T.line(k + 1)}</h3>${old(k + 1)}${paras(words(k + 1)[1], zh)}</div>`).join("")}
+${zh || !image("p", n) ? `<h2>${T.picture}</h2>${paras((c || h).pic, zh)}` : ""}</div>
+${zh ? "" : `<h2>The two halves</h2>${[["Below", low], ["Above", high]].map(([w, k]) => `<details><summary>${w}: ${three[k].image}, <span class="han" lang="zh-Hant">${three[k].zh}</span> ${three[k].pinyin}</summary>${paras(three[k].m)}</details>`).join("")}`}
+<p style="margin:40px 0 0"><a class="go" href="#${still(h.f)}">${zh ? `<span class="han" lang="zh-Hans">查看无变爻时的占断（英文）</span>` : "Read it as a toss, with no line changing"}</a></p>
+<div class="row" style="margin-top:34px;justify-content:space-between">${near(n - 1, "←")}${near(+n + 1, "→")}</div></div></article>`;
+}
+
+/* ---------- which page ---------- */
+// Links are followed here and not by the browser, so that the page also works inside a preview window.
+let at = null;
+function mark(how) { try { history[how](null, "", "#" + at); } catch { /* a preview window has no address to change */ } }
+async function go(to, quiet = false) {
+  const moved = at !== null && at !== to;
+  if (moved) stop();
+  at = to;
+  if (!quiet && moved) mark("pushState");
+  const [, page, n, tongue] = to.split("/");
+  document.title = "The GPT-4o I Ching";
+  let here = "toss";
+  try {
+    if (/^[6-9]{6}$/.test(to)) await reading(to);
+    else if (page === "book") { here = "book"; n && book[n] ? await hexagram(n, tongue === "zh") : grid(); }
+    else if (page === "about") { here = "about"; main.replaceChildren(document.getElementById("about").content.cloneNode(true)); }
+    else { if (cast.length === 6) cast = ""; if (!cast) own = false; tossPage(); }
+  } catch {
+    if (at !== to) return;
+    main.innerHTML = `<p class="lead" role="alert">This part did not arrive. Please check your connection.</p><a class="go" href="#${to}">Try again</a>`;
+  }
+  document.querySelectorAll("[data-at]").forEach(a => a.dataset.at === here ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  main.querySelectorAll('a[href^="http"]').forEach(outside);
+  if (moved) { scrollTo(0, 0); main.focus({preventScroll: true}); }
+}
+const outside = a => { a.target = "_blank"; a.rel = "noopener"; };
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  const to = a.getAttribute("href").slice(1);
+  if (to === "main") main.focus(); else go(to);
+});
+const fromAddress = () => { const to = location.hash.slice(1) || "/"; if (to !== at && to !== "main") go(to, true); };
+(async () => {
+  const keep = document.getElementById("keep");
+  if (!location.protocol.startsWith("http")) keep.hidden = true; else keep.href = online ? "The-GPT-4o-I-Ching.html" : location.pathname;
+  try { ({book, three} = await open("book")); }
+  catch { main.innerHTML = `<p>${window.DecompressionStream ? "The book did not arrive. Please check your connection and load the page again." : "This page needs a browser from 2023 or later to open the readings."}</p>`; return; }
+  for (const n in book) number[book[n].f] = +n;
+  document.querySelectorAll('.foot a[href^="http"]').forEach(outside);
+  addEventListener("popstate", fromAddress);
+  addEventListener("hashchange", fromAddress);
+  fromAddress();
+})();
+
+</script>
+</body>
+</html>

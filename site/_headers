@@ -25,6 +25,9 @@ https://:version.grantwilliams-site.pages.dev/*
   Content-Disposition: attachment; filename="cloudbuster-v3.html"
 /games/get-out-of-my-woods/download/get-out-of-my-woods
   Content-Disposition: attachment; filename="get-out-of-my-woods.html"
+/games/gpt-4o-i-ching/play/The-GPT-4o-I-Ching
+  Content-Disposition: attachment; filename="The-GPT-4o-I-Ching.html"
+  X-Robots-Tag: noindex
 /games/great-white-shark/download/great-white-shark
   Content-Disposition: attachment; filename="great-white-shark.html"
 /games/great-white/download/great-white

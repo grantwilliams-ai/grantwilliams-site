@@ -331,6 +331,9 @@ button {
 .tone-smokestack .card-warning { color: #d6d6d6; font-size: 0.85rem; }
 
 /* The Little Theatre card: a link to its own site, shown whole on its yellow paper. */
+.tone-jade { --card-accent: #a9cdb9; }
+.tone-jade .game-art img { object-position: 24% center; }
+.tone-jade .unbroken { white-space: nowrap; }
 .tone-theatre { --card-accent: #f6d91f; }
 .tone-theatre .game-art { background: #f6d91f; }
 .tone-theatre .game-art img { object-fit: contain; }
