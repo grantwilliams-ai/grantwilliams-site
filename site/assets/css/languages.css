@@ -1,0 +1,66 @@
+/* The language row, the note under translated pages, and what the other languages need. Made from languages/languages.css; do not edit the copy in assets/. */
+.languages { background: var(--band); color: var(--ink); border-bottom: 1px solid var(--hair); font: 500 1rem/1.4 var(--sans) }
+.languages .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 1.2rem; padding-block: 0 }
+.languages span { display: flex; flex-wrap: wrap }
+.languages a { color: var(--ink); text-decoration: none; padding: .55rem .6rem }
+.languages a:hover { text-decoration: underline; text-underline-offset: .3em }
+.languages a[aria-current] { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px; text-decoration-color: #d28216 }
+.languages .about-translation { margin-right: auto; padding-left: 0; color: var(--blue) }
+.languages :lang(zh) { font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif }
+.languages :lang(ja) { font-family: system-ui, "Hiragino Sans", "Yu Gothic Medium", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif }
+.translation-note { background: var(--band); border-top: 1px solid var(--hair) }
+.translation-note .wrap { padding-block: 2.2rem }
+.translation-note p { max-width: 46rem }
+.translation-note p + p { margin-top: .7rem }
+/* a link that leads to a page in English; on the cards the tag stands after the words, not under them */
+a[hreflang="en"]:not([lang], .go a, .shortcuts a)::after, .go a[hreflang="en"] .ps::after, .shortcuts a[hreflang="en"] h2::after {
+  content: "EN"; display: inline-block; margin-left: .4em; padding: 0 .3em; border: 1px solid currentColor; border-radius: 3px;
+  font: 600 .72rem/1.4 var(--sans); letter-spacing: .03em; vertical-align: .1em; text-decoration: none; flex: none;
+}
+@media (max-width: 47rem) {
+  .languages { font-size: .95rem }
+  .languages .wrap { justify-content: flex-start; padding-block: .1rem }
+  .languages span { justify-content: space-between; width: 100%; max-width: 24rem; margin-inline: -.2rem }
+  .languages a { padding: .55rem .2rem }
+  .languages .about-translation { padding: .5rem 0 0 }
+}
+/* Longer menu words, some with an EN tag */
+html:not([lang="en"]) .nav a { white-space: nowrap }
+html:not([lang="en"]) .nav { gap: clamp(.8rem, 1.6vw, 1.7rem) }
+.nav a[hreflang="en"]:not([lang])::after { border: 0; padding: 0; margin-left: .35em; opacity: .85 }
+@media (max-width: 61rem) { html:not([lang="en"]) .nav { gap: 0 } }
+@media (max-width: 40rem) { html:not([lang="en"]) .nav { grid-template-columns: auto auto auto; justify-content: space-between; padding-inline: var(--edge) } }
+@media (min-width: 61.01rem) and (max-width: 73rem) { html:not([lang="en"]) .nav { gap: 1.15vw } }
+@media (max-width: 22rem) { html:not([lang="en"]) :is(.mode, .contact) { padding-inline: .5rem } }
+.mode, .contact { white-space: nowrap }
+@media (max-width: 26rem) { html:lang(ja) :is(.mode, .contact) { font-size: .94rem; padding-inline: .55rem } }
+@media (max-width: 22rem) { html:lang(ja) .brand img { display: none } html:not([lang="en"]) .nav { padding-inline: .4rem } }
+/* Chinese and Japanese. The fonts are the reader's own; nothing is loaded from outside. */
+@font-face { font-family: "Chinese marks"; src: local("PingFang SC"), local("Microsoft YaHei"), local("Noto Sans SC"), local("Noto Sans CJK SC"); unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026 }
+html:lang(zh) {
+  --sans: "Chinese marks", "Inter", system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --display: "Chinese marks", "Space Grotesk", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --serif: "Chinese marks", "Site Serif", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "SimSun", serif;
+  line-break: strict; text-autospace: normal;
+}
+html:lang(ja) {
+  --sans: "Inter", system-ui, "Hiragino Sans", "Yu Gothic Medium", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  --display: "Space Grotesk", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  --serif: "Site Serif", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  line-break: strict; text-autospace: normal;
+}
+html:is(:lang(zh), :lang(ja)) body { line-height: 1.75 }
+html:is(:lang(zh), :lang(ja)) body :is(:lang(zh), :lang(ja)):not(.brand, .greeting h1, .email) { letter-spacing: 0; font-style: normal }
+html:is(:lang(zh), :lang(ja)) :is(h1, h2, h3, summary strong) { line-height: 1.35; text-wrap: balance }
+html:lang(ja) :is(h1, h2, h3, summary strong) { word-break: auto-phrase }
+html:is(:lang(zh), :lang(ja)) .greeting h1 { line-height: 1.03 }
+html:is(:lang(zh), :lang(ja)) .page-intro h1 { font-size: clamp(2.2rem, 3.9vw, 3.4rem) }
+html:is(:lang(zh), :lang(ja)) :is(.study, .about, .wwm, .tools, .practice, .more, .writing, .why, .nook) h2 { font-size: clamp(1.75rem, 2.7vw, 2.4rem) }
+html:is(:lang(zh), :lang(ja)) .feature h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem) }
+html:is(:lang(zh), :lang(ja)) .shortcuts h2 { font-size: 1.4rem }
+html:is(:lang(zh), :lang(ja)) h3 { font-size: 1.3rem }
+html:is(:lang(zh), :lang(ja)) .essay blockquote, html:is(:lang(zh), :lang(ja)) .thesis blockquote { line-height: 1.65 }
+html:is(:lang(zh), :lang(ja)) .essay :is(p, ul) { line-height: 1.85 }
+/* The site's own serif has no upright regular weight, so digits in a quotation would come out bold */
+html:lang(zh) :is(blockquote, figcaption, .sign-off p) { font-family: "Chinese marks", Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "SimSun", serif }
+html:lang(ja) :is(blockquote, figcaption, .sign-off p) { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif }

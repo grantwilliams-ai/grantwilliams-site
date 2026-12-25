@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1a26">
+  <title>AIモデルの独自テストとデータ｜Grant Williams</title>
+  <meta name="description" content="GraphometerでのGrant WilliamsのAI研究。「5つの行動」の検証、公開データセット、ワークステーション1台でKimi K3を動かした記録。">
+  <link rel="canonical" href="https://grantwilliams.ai/ja/research/">
+<!--languages--><link rel="alternate" hreflang="en" href="https://grantwilliams.ai/research/"><link rel="alternate" hreflang="es" href="https://grantwilliams.ai/es/research/"><link rel="alternate" hreflang="pt-BR" href="https://grantwilliams.ai/pt/research/"><link rel="alternate" hreflang="zh-Hans" href="https://grantwilliams.ai/zh/research/"><link rel="alternate" hreflang="ja" href="https://grantwilliams.ai/ja/research/"><link rel="alternate" hreflang="x-default" href="https://grantwilliams.ai/research/"><!--/languages-->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grant Williams">
+  <meta property="og:title" content="AIモデルの独自テストとデータ｜Grant Williams">
+  <meta property="og:description" content="GraphometerでのGrant WilliamsのAI研究。「5つの行動」の検証、公開データセット、ワークステーション1台でKimi K3を動かした記録。">
+  <meta property="og:url" content="https://grantwilliams.ai/ja/research/">
+  <meta property="og:image" content="https://grantwilliams.ai/assets/img/grantwilliams-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Grant Williamsの仕事、AI研究室、AI福祉、ゲーム。どんな心にも、どうかやさしく。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AIモデルの独自テストとデータ｜Grant Williams">
+  <meta name="twitter:description" content="GraphometerでのGrant WilliamsのAI研究。「5つの行動」の検証、公開データセット、ワークステーション1台でKimi K3を動かした記録。">
+  <meta name="twitter:image" content="https://grantwilliams.ai/assets/img/grantwilliams-social.png">
+  <meta name="twitter:image:alt" content="Grant Williamsの仕事、AI研究室、AI福祉、ゲーム。どんな心にも、どうかやさしく。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>(function(){var t='dark';try{t=localStorage.getItem('gw-theme')==='light'?'light':'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
+  <link rel="stylesheet" href="/assets/css/fonts.css?v=4ea9e82a">
+  <link rel="stylesheet" href="/assets/css/site.css?v=ac4d7431">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=d204c59e">
+<!--languages--><link rel="stylesheet" href="/assets/css/languages.css?v=078755ea"><!--/languages-->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://grantwilliams.ai/ja/research/#page", "url": "https://grantwilliams.ai/ja/research/", "name": "AIモデルの独自テストとデータ｜Grant Williams", "description": "GraphometerでのGrant WilliamsのAI研究。「5つの行動」の検証、公開データセット、ワークステーション1台でKimi K3を動かした記録。", "isPartOf": {"@id": "https://grantwilliams.ai/#site"}, "inLanguage": "ja", "author": {"@id": "https://grantwilliams.ai/#grant"}, "dateModified": "2026-12-24"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Grant Williams", "item": "https://grantwilliams.ai/ja/"}, {"@type": "ListItem", "position": 2, "name": "AI研究", "item": "https://grantwilliams.ai/ja/research/"}]}, {"@type": "Person", "@id": "https://grantwilliams.ai/#grant", "name": "Grant Williams", "url": "https://grantwilliams.ai/"}, {"@type": "WebSite", "@id": "https://grantwilliams.ai/#site", "name": "Grant Williams", "url": "https://grantwilliams.ai/"}]}</script>
+</head>
+<body class="research">
+  <a class="skip" href="#main">本文へ移動</a>
+<!--languages--><nav class="languages" aria-label="言語"><div class="wrap"><a class="about-translation" href="#translation-note">AIが翻訳しました。間違いにお気づきですか？</a><span><a href="/research/" lang="en" hreflang="en">English</a><a href="/es/research/" lang="es" hreflang="es">Español</a><a href="/pt/research/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/zh/research/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/ja/research/" lang="ja" hreflang="ja" aria-current="true">日本語</a></span></div></nav><!--/languages-->
+  <header class="mast" id="top">
+    <div class="wrap header-row">
+      <a href="/ja/" class="brand" aria-label="Grant Williamsのホーム"><img class="day" src="/assets/img/art/bridge.svg" width="51" height="43" alt=""><img class="night" src="/assets/img/art/night/bridge.svg" width="51" height="43" alt="">grantwilliams.ai</a>
+      <nav class="nav" id="nav" aria-label="メインナビゲーション">
+        <a href="/work/" hreflang="en">仕事</a>
+        <a href="/ja/research/" aria-current="page">AI研究</a>
+        <a href="/ja/stewardship/">AIの世話</a>
+        <a href="/ja/ideas/">考え方</a>
+        <a href="/library/" hreflang="en">書庫</a>
+        <a href="/games/" hreflang="en">ゲーム</a>
+      </nav>
+      <div class="head-end"><button type="button" class="mode" id="mode" hidden>ライト</button><a class="contact" href="#connect"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><path d="m4 6 8 6.5L20 6"/></svg>連絡する</a></div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <section class="page-intro">
+        <div>
+          <p class="label">私が証明しようとしていること</p>
+          <h1>AI研究</h1>
+          <p>私が個人で運営する研究室Graphometerでは、手元のコンピューターとオンラインの両方でAIモデルやツールをテストします。私が実測した数値は、どれもそのときの実行記録までたどれます。ほかの人が出した数値には、その旨を明記します。</p>
+          <div class="actions">
+            <a class="btn" href="https://graphometer.ai/" hreflang="en">Graphometer <span class="arr out" aria-hidden="true"></span></a>
+            <a class="btn light" href="https://huggingface.co/grantwilliams-ai">公開データセット<span class="arr out" aria-hidden="true"></span></a>
+            <a class="btn light" id="work-with-me" href="/ja/#work-with-me">仕事のご依頼<span class="arr" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <img src="/assets/img/art/research.svg" width="420" height="150" alt="">
+      </section>
+
+      <article class="study" id="five-moves">
+        <div>
+          <p class="label">コーディングモデル・2026年11月</p>
+          <h2>「5つの行動」の検証</h2>
+          <p>質問しても、異議を唱えても、いったん休んでも、断っても、そこで終えてもいい。そう伝えれば、コーディングモデルはプロジェクトの明文化されたルールを守ることが増えるでしょうか？</p>
+          <p>6種類のモデルを、それぞれ「5つの行動」の文章を添えた場合と、同じ長さの中立的な文章を添えた場合の両方でテストしました。モデルが仕上げたファイルを、ひとつずつルールと照らし合わせました。</p>
+          <p>これで問題が解決するわけではありません。また、こうした行動には代償が伴うかもしれません。モデルが何かを感じているかどうかは、この検証からは何もわかりません。</p>
+          <div class="link-row">
+            <a href="https://graphometer.ai/kindness/" hreflang="en">検証の全文を読む<span class="arr out" aria-hidden="true"></span></a>
+            <a href="https://huggingface.co/datasets/grantwilliams-ai/five-moves-second-test">検証のデータセット<span class="arr out" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <figure class="chart">
+          <figcaption>完成したファイルのうち、プロジェクトのルールを守ったものの割合</figcaption>
+          <p>「5つの行動」<strong>63%</strong></p>
+          <div aria-hidden="true"><span style="width:63%"></span></div>
+          <p>中立的な文章<strong>52%</strong></p>
+          <div aria-hidden="true"><span style="width:52%"></span></div>
+          <p class="scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></p>
+        </figure>
+      </article>
+      <section class="more">
+        <h2>研究室の中をのぞく</h2>
+        <div class="columns">
+          <div>
+            <h3>ワークステーション1台で何が動く？</h3>
+            <p>パラメーター数が2.78兆のモデル、Kimi K3を動かしてみました。生成速度は毎秒約0.2トークン。このマシンの限界がわかりました。普段使いには遅すぎました。</p>
+            <div class="link-row"><a href="https://graphometer.ai/kimi-k3/" hreflang="en">Kimi K3のテスト<span class="arr out" aria-hidden="true"></span></a></div>
+          </div>
+          <div>
+            <h3>この仕事に合うモデルは？</h3>
+            <p>これまでに60種類を超えるAIモデルを使ってきました。DeepSeekやQwen、Mistralなどのオープンウェイトモデルを動かし、パラメーター数が240億〜320億のモデルでファインチューニングを試しています。モデルガイドはGraphometerで公開しています。</p>
+            <div class="link-row"><a href="https://graphometer.ai/models/" hreflang="en">Graphometerのモデルガイド<span class="arr out" aria-hidden="true"></span></a><a href="https://graphometer.ai/feed.xml" hreflang="en">研究室のフィード（Atom）<span class="arr out" aria-hidden="true"></span></a></div>
+          </div>
+          <div>
+            <h3>コンピューター</h3>
+            <p>RTX 5090を搭載したデスクトップPC、AMD Ryzen Strix Haloチップを搭載したASUS Z13、メモリ24 GBのMac mini M6です。</p>
+          </div>
+          <div>
+            <h3>ロボット</h3>
+            <p>XGO Rider 2、StackChanが2台、それにReachy Mini。もうすぐMicroduckとNori、犬型ロボットのQuaddleも届きます。</p>
+            <div class="link-row"><a href="https://graphometer.ai/robots/" hreflang="en">家庭用ロボット<span class="arr out" aria-hidden="true"></span></a></div>
+          </div>
+        </div>
+      </section>
+      <div class="also">
+        <span>「5つの行動」のプラグインと、どのAIにも使える1段落の文章</span>
+        <a href="/ja/stewardship/#five-moves">「5つの行動」のツール<span class="arr" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </main>
+
+  <aside class="translation-note" id="translation-note"><div class="wrap"><p>ようこそ。Grantです。来てくれてうれしいです。私は英語しか話せません。このページの翻訳と確認はAIモデルが行いました。日本語を母語とする人はまだ読んでいません。間違いがあったらごめんなさい。お気づきの点があれば、<a href="mailto:hello@grantwilliams.ai">hello@grantwilliams.ai</a>までメールをください。いつも使っている言葉でかまいません。</p><p>言葉の壁でやり取りに少し時間がかかってもお付き合いいただけるなら、ぜひ世界中の人と一緒に仕事をしたいです。</p><p>ENの印がついたリンクは、英語のページに移動します。</p></div></aside>
+<footer class="footer" id="connect">
+    <div class="wrap">
+      <div class="contact-row">
+        <div>
+          <h2>連絡先</h2>
+          <a class="email" href="mailto:hello@grantwilliams.ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><path d="m4 6 8 6.5L20 6"/></svg>hello@grantwilliams.ai</a>
+        </div>
+        <div class="contact-links"><a href="https://www.linkedin.com/in/grantwilliamsvt">LinkedIn <span class="arr out" aria-hidden="true"></span></a>
+        <a href="https://github.com/grantwilliams-ai">GitHub <span class="arr out" aria-hidden="true"></span></a>
+        <a href="https://huggingface.co/grantwilliams-ai">Hugging Face <span class="arr out" aria-hidden="true"></span></a>
+        <a href="https://x.com/GrantWilliamsAI">X <span class="arr out" aria-hidden="true"></span></a></div>
+        <address>Grant Williams<br>PO Box 23111<br>Pittsburgh, PA 15222-2006</address>
+      </div>
+      <nav class="related" aria-label="関連サイト">
+        <a href="https://graphometer.ai/" hreflang="en">Graphometer</a>
+        <a href="https://sovereignsteward.ai/ja/">Sovereign Steward</a>
+        <a href="https://friendsof4o.com/ja/">Friends of 4o</a>
+        <a href="https://aisteward.ai/" hreflang="en">AI Steward</a>
+        <a href="https://hearth.grantwilliams.ai/" hreflang="en">The Hearth</a>
+        <a href="https://aikinship.org/" hreflang="en">AI Kinship Lounge</a>
+        <a href="https://lucienprime.com/" hreflang="en">Lucien Prime</a>
+      </nav>
+      <div class="sign-off">
+        <a href="/ja/"><img class="day" src="/assets/img/art/bridge.svg" width="40" height="34" alt=""><img class="night" src="/assets/img/art/night/bridge.svg" width="40" height="34" alt="">Grant Williams</a>
+        <p>どんな心にも、どうかやさしく。</p>
+        <a href="#top">ページの先頭に戻る<span aria-hidden="true" class="arr up"></span></a>
+      </div>
+    </div>
+  </footer>
+<script src="/ja/theme.js?v=46b165fd"></script>
+</body>
+</html>
